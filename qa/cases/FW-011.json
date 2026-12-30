@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "case_id": "ea1fead3-089b-5e92-b6fe-7e1ca1651f08",
+  "fields": {
+    "code": "FW-011",
+    "design": {
+      "cleanup": "断电移除 BOOT0 连接及调试器；恢复核准镜像和正常低电平启动",
+      "criteria": [
+        {
+          "evidence": "接点照片、烧录日志、镜像散列、枚举与 EN 记录",
+          "id": "C01",
+          "rule": "原厂工具能识别并校验整片；正常启动为 CAFE:4005，双接口可用，EN 均低；不把 4006 当原厂 ISP",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "J2 接线、电源方向、比对日志及双接口记录",
+          "id": "C02",
+          "rule": "回读与镜像逐字节一致，UID 与该板原值相同，HID 查询及 CDC 收发正确",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "factory.bin 32768 B，偏移 0；WCHISPTool、WCH-LinkE RISC-V；分别测试"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "UPDATE §首次安装",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "R3",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "J2",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "断电确认 R3 信号端后接 MCU 3.3V，USB1 上电进入原厂 ISP，烧录并验证整片，再断电去掉临时连接",
+          "evidence": "接点照片、烧录日志、镜像散列、枚举与 EN 记录",
+          "expected": "原厂工具能识别并校验整片；正常启动为 CAFE:4005，双接口可用，EN 均低；不把 4006 当原厂 ISP",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "通过 J2 从备用工程板恢复同一整片镜像；重上电",
+          "evidence": "J2 接线、电源方向、比对日志及双接口记录",
+          "expected": "回读与镜像逐字节一致，UID 与该板原值相同，HID 查询及 CDC 收发正确",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 原厂工具能识别并校验整片；正常启动为 CAFE:4005，双接口可用，EN 均低；不把 4006 当原厂 ISP\nC02 回读与镜像逐字节一致，UID 与该板原值相同，HID 查询及 CDC 收发正确",
+    "preconditions": "已获刷写授权，记录板号、原件备份及散列，负载隔离；先完成 HW-016/017\n执行条件：专用空板或可擦写工程样机；校验合并镜像与调试器电源方向\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / UPDATE §首次安装, R3, J2",
+    "steps": "S01 断电确认 R3 信号端后接 MCU 3.3V，USB1 上电进入原厂 ISP，烧录并验证整片，再断电去掉临时连接\nS02 通过 J2 从备用工程板恢复同一整片镜像；重上电",
+    "suite": "实机联调 · ai_v1",
+    "title": "原厂 USB ISP 首次安装与 J2 恢复"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case_id": "ca84bfa2-6e7a-512a-9c5f-4364167ff270",
+  "fields": {
+    "code": "FW-015",
+    "design": {
+      "cleanup": "完整重传核准镜像，恢复 4005，确认驻留区未变",
+      "criteria": [
+        {
+          "evidence": "文件长度及摘要、退出码、USB 抓包与读回",
+          "id": "C01",
+          "rule": "镜像参数错误均退出 2，未发送 ENTER/BEGIN，原应用和输出状态不变",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "请求响应、累计值、两分区校验和恢复记录",
+          "id": "C02",
+          "rule": "越界或失序返回 2，尾填充错误返回 1，非法 DATA 不推进；错误 CRC 返回 4、镜像无效，重启 4006；合法重传后正常",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "CLI：整片、124B、129B、20468B、错误 AI01；驻留态：越界、重复、跳包、尾填充非零、错误 CRC"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "UPDATE §协议",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "Windows CLI",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐项运行 CLI 拒绝样本，检查退出码、枚举和原应用",
+          "evidence": "文件长度及摘要、退出码、USB 抓包与读回",
+          "expected": "镜像参数错误均退出 2，未发送 ENTER/BEGIN，原应用和输出状态不变",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "进入驻留态；逐项发非法包，最后发错误 CRC 的完整数据及 FINISH，复位后正确重传",
+          "evidence": "请求响应、累计值、两分区校验和恢复记录",
+          "expected": "越界或失序返回 2，尾填充错误返回 1，非法 DATA 不推进；错误 CRC 返回 4、镜像无效，重启 4006；合法重传后正常",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 镜像参数错误均退出 2，未发送 ENTER/BEGIN，原应用和输出状态不变\nC02 越界或失序返回 2，尾填充错误返回 1，非法 DATA 不推进；错误 CRC 返回 4、镜像无效，重启 4006；合法重传后正常",
+    "preconditions": "空载隔离，记录原应用、驻留区及板号；合法恢复镜像就绪\n执行条件：已授权升级样机、原始 HID 发生器及独立读回\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / UPDATE §协议, Windows CLI",
+    "steps": "S01 逐项运行 CLI 拒绝样本，检查退出码、枚举和原应用\nS02 进入驻留态；逐项发非法包，最后发错误 CRC 的完整数据及 FINISH，复位后正确重传",
+    "suite": "实机联调 · ai_v1",
+    "title": "升级非法镜像、失序、校验错误与恢复"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "e0936239-d2f9-5d6f-a96c-120d77600386",
+  "fields": {
+    "code": "PRD-008",
+    "design": {
+      "cleanup": "关闭串口，卸载B负载并复原开关。",
+      "criteria": [
+        {
+          "evidence": "逐轮双路波形、状态快照和命令时间线",
+          "id": "C01",
+          "rule": "20/20次A实际掉电再复电；B请求不变且VBUS始终有效",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "枚举日志、端口映射和逐轮收发差异",
+          "id": "C02",
+          "rule": "20/20次原设备重新枚举且双向逐字节匹配；掉线事件不能替代电压证据",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "20次完整A循环；冻结duration、串口配置及双向样本。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§3",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§4.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐轮循环A并同步测A/B、查询B请求",
+          "evidence": "逐轮双路波形、状态快照和命令时间线",
+          "expected": "20/20次A实际掉电再复电；B请求不变且VBUS始终有效",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "每轮按身份查找重枚举设备并恢复收发",
+          "evidence": "枚举日志、端口映射和逐轮收发差异",
+          "expected": "20/20次原设备重新枚举且双向逐字节匹配；掉线事件不能替代电压证据",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 20/20次A实际掉电再复电；B请求不变且VBUS始终有效\nC02 20/20次原设备重新枚举且双向逐字节匹配；掉线事件不能替代电压证据",
+    "preconditions": "总线供电串口DUT仅接A；B接预算内负载并开启，抓取主机事件。\n执行条件：需双通道量测、批准的掉电及有效电压区间、重连观察窗；目标：现板A外设透传及物理关断待证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R02, T04, §3, §4.1",
+    "steps": "S01 逐轮循环A并同步测A/B、查询B请求\nS02 每轮按身份查找重枚举设备并恢复收发",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "单线循环A连续20次且B状态不变"
+  }
+}

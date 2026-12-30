@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "case_id": "0d5873c9-d85d-529f-a937-173d8e2406d9",
+  "fields": {
+    "code": "HW-018",
+    "design": {
+      "cleanup": "卸载双关并撤源",
+      "criteria": [
+        {
+          "evidence": "贴装记录、近照及节点表",
+          "id": "C01",
+          "rule": "每位号料值在批准容差内，电源端对应指定域，地端导通，无跨域错贴",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "带宽设置、负载及各测点波形",
+          "id": "C02",
+          "rule": "各点峰谷、峰峰纹波与恢复时间满足对应域批准限值，切换期间无越限跌落",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；MCU C6/7各100nF，U5入C14出C13各10µF；U4入C10/12与出C9/11均1µF+100nF；DE C18/19各100nF"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "C6",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C7",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C13",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C14",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C9",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C10",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C11",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C12",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C18",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C19",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U5",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "核对各电容实装、所属电源及地回路",
+          "evidence": "贴装记录、近照及节点表",
+          "expected": "每位号料值在批准容差内，电源端对应指定域，地端导通，无跨域错贴",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "两路分别施加批准负载阶跃，测U1供电脚、U4输入输出和转换器脚6",
+          "evidence": "带宽设置、负载及各测点波形",
+          "expected": "各点峰谷、峰峰纹波与恢复时间满足对应域批准限值，切换期间无越限跌落",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 每位号料值在批准容差内，电源端对应指定域，地端导通，无跨域错贴\nC02 各点峰谷、峰峰纹波与恢复时间满足对应域批准限值，切换期间无越限跌落",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；断电核件后双源限流，短地弹簧或差分近端测量\n执行条件：需BOM容差、批准负载阶跃、测量带宽、纹波及恢复限；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P1",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / C6, C7, C13, C14, C9, C10, C11, C12, C18, C19, U1, U4, U5",
+    "steps": "S01 核对各电容实装、所属电源及地回路\nS02 两路分别施加批准负载阶跃，测U1供电脚、U4输入输出和转换器脚6",
+    "suite": "首板电气 · CH32_52770",
+    "title": "各电源域去耦与负载瞬态"
+  }
+}

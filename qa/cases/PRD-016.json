@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "26d05c54-034c-5d4c-9901-7b9f4778f21f",
+  "fields": {
+    "code": "PRD-016",
+    "design": {
+      "cleanup": "撤载，断开测试源并复位档位。",
+      "criteria": [
+        {
+          "evidence": "CC记录、两端电压方向、主机枚举树",
+          "id": "C01",
+          "rule": "两方向均作为受电端获得有效5V，不作为输出，不经侧口枚举串口；控制和数据仍归HOST",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "源配置、识别值、输入电流及回执",
+          "id": "C02",
+          "rule": "可用电流识别与源声明及批准规则一致，实测取电不超可用预算，超预算有明确结果",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "两版侧面5V IN；合格C-to-C线在样机端正插/反插×各批准供电档；仅5V。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R01",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§2",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "各方向接入并核查CC角色、供电和数据路径",
+          "evidence": "CC记录、两端电压方向、主机枚举树",
+          "expected": "两方向均作为受电端获得有效5V，不作为输出，不经侧口枚举串口；控制和数据仍归HOST",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "切换源声明能力并施加档内和高于该档的请求",
+          "evidence": "源配置、识别值、输入电流及回执",
+          "expected": "可用电流识别与源声明及批准规则一致，实测取电不超可用预算，超预算有明确结果",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 两方向均作为受电端获得有效5V，不作为输出，不经侧口枚举串口；控制和数据仍归HOST\nC02 可用电流识别与源声明及批准规则一致，实测取电不超可用预算，超预算有明确结果",
+    "preconditions": "HOST在线，侧口接可记录角色和数据枚举的测试源，负载可调。\n执行条件：需合格C-to-C线、可配置5V源、CC分析仪及确认的S1版本/条款与电流档；目标：现板USB2仅外部5V，CC识别未证实。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R01, R04, T05, §2, §7.1",
+    "steps": "S01 各方向接入并核查CC角色、供电和数据路径\nS02 切换源声明能力并施加档内和高于该档的请求",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "侧面C输入正反插、受电角色及可用电流识别"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case_id": "bbe82bc0-fef3-51ba-805e-8a68a2f7b3c6",
+  "fields": {
+    "code": "FW-007",
+    "design": {
+      "cleanup": "恢复全关并关闭发生器",
+      "criteria": [
+        {
+          "evidence": "每组原始帧、应答及同步 EN 波形",
+          "id": "C01",
+          "rule": "长度/帧头/版本/保留字错误均返回 01，未知命令 02，三种非法掩码或值均 03；全程 EN 和查询状态不变",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "控制请求类型、返回数据及末次状态",
+          "id": "C02",
+          "rule": "快照序号 0、命令 01，与查询的稳定字段一致；非 Output 不执行设置，最后合法查询正常",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "分别改变长度 63、帧头、版本、尾字节；未知命令 55；设置 mask/value=00/00、04/00、01/02；GET_REPORT Input"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB §2",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "USB §3",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "每次仅注入一个错误并在其后正常查询",
+          "evidence": "每组原始帧、应答及同步 EN 波形",
+          "expected": "长度/帧头/版本/保留字错误均返回 01，未知命令 02，三种非法掩码或值均 03；全程 EN 和查询状态不变",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "依次读 HID Input GET_REPORT、发合法查询和非法非 Output 写",
+          "evidence": "控制请求类型、返回数据及末次状态",
+          "expected": "快照序号 0、命令 01，与查询的稳定字段一致；非 Output 不执行设置，最后合法查询正常",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 长度/帧头/版本/保留字错误均返回 01，未知命令 02，三种非法掩码或值均 03；全程 EN 和查询状态不变\nC02 快照序号 0、命令 01，与查询的稳定字段一致；非 Output 不执行设置，最后合法查询正常",
+    "preconditions": "空载合法状态 01，入队前清空应答；本机 HIDAPI 前导 00 不计线上长度\n执行条件：可控 USB 发生器、双 EN 逻辑采集\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / USB §2, USB §3",
+    "steps": "S01 每次仅注入一个错误并在其后正常查询\nS02 依次读 HID Input GET_REPORT、发合法查询和非法非 Output 写",
+    "suite": "实机联调 · ai_v1",
+    "title": "HID 错误帧、控制传输和快照只读"
+  }
+}

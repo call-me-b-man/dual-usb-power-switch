@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case_id": "df74b8be-98d9-5440-b4e2-f4697d32eb8e",
+  "fields": {
+    "code": "FW-016",
+    "design": {
+      "cleanup": "恢复两板基线并按 UID 确认全关，释放句柄",
+      "criteria": [
+        {
+          "evidence": "列表、命令行、退出码、两板总线事件与 EN",
+          "id": "C01",
+          "rule": "列表列出两枚不同 UID；两次拒绝且返回非零，无任何切换或供电动作",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "两个 UID 对应抓包、分区摘要、波形及命令日志",
+          "id": "C02",
+          "rule": "仅 A 经 4006 回 4005，选择依据 UID；B 无复位、EN 变化、升级命令或镜像变化",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "list；无选择、错误 24 位 UID、正确 A UID；A 重新枚举时保持 B 在线"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "Windows CLI",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "UPDATE §首次安装",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "列出设备；无选择及不存在的合法长度 UID 各执行一次 enter",
+          "evidence": "列表、命令行、退出码、两板总线事件与 EN",
+          "expected": "列表列出两枚不同 UID；两次拒绝且返回非零，无任何切换或供电动作",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "指定 A UID 执行 flash，并在重枚举阶段核对 USB 路径实际变化",
+          "evidence": "两个 UID 对应抓包、分区摘要、波形及命令日志",
+          "expected": "仅 A 经 4006 回 4005，选择依据 UID；B 无复位、EN 变化、升级命令或镜像变化",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 列表列出两枚不同 UID；两次拒绝且返回非零，无任何切换或供电动作\nC02 仅 A 经 4006 回 4005，选择依据 UID；B 无复位、EN 变化、升级命令或镜像变化",
+    "preconditions": "记录 A/B 身份、插口与应用散列，保持 B 状态可追踪；停止其他客户端\n执行条件：两块不同 UID 的授权空载样机，具备独立时序和分区观测\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / Windows CLI, UPDATE §首次安装",
+    "steps": "S01 列出设备；无选择及不存在的合法长度 UID 各执行一次 enter\nS02 指定 A UID 执行 flash，并在重枚举阶段核对 USB 路径实际变化",
+    "suite": "实机联调 · ai_v1",
+    "title": "Windows 多板升级选板与误操作隔离"
+  }
+}

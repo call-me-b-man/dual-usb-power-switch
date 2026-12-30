@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "case_id": "00f972f5-e76a-5d0a-ac3b-32b034bedb2e",
+  "fields": {
+    "code": "HW-007",
+    "design": {
+      "cleanup": "两源断开，确认各轨残压安全",
+      "criteria": [
+        {
+          "evidence": "按次序编号的同步波形",
+          "id": "C01",
+          "rule": "MCU未供电或复位时不要求GPIO为有效低；两输出全程满足关断脉冲包络",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "基极电压和重复启动记录",
+          "id": "C02",
+          "rule": "应用稳定后两EN均在低电平区，Q2/Q4截止，两次各序列均无自开启",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；USB1先、USB2先、同时；每组从充分放电开始，标称5V"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R15",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R7",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q3",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "捕获首源接入到第二源稳定期间NRST、PB1、PA7及两输出",
+          "evidence": "按次序编号的同步波形",
+          "expected": "MCU未供电或复位时不要求GPIO为有效低；两输出全程满足关断脉冲包络",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "在两源稳定后测基极和使能，再完全断电重复各序列",
+          "evidence": "基极电压和重复启动记录",
+          "expected": "应用稳定后两EN均在低电平区，Q2/Q4截止，两次各序列均无自开启",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 MCU未供电或复位时不要求GPIO为有效低；两输出全程满足关断脉冲包络\nC02 应用稳定后两EN均在低电平区，Q2/Q4截止，两次各序列均无自开启",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；首电合格，空载，独立限流源，外设全拔\n执行条件：需批准供电斜率、复位窗口、关断峰值和持续时间限值及足够带宽；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / U1, Q2, Q4, R15, R7, Q1, Q3",
+    "steps": "S01 捕获首源接入到第二源稳定期间NRST、PB1、PA7及两输出\nS02 在两源稳定后测基极和使能，再完全断电重复各序列",
+    "suite": "首板电气 · CH32_52770",
+    "title": "上电顺序与复位窗口误导通"
+  }
+}

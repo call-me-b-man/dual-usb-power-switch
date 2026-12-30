@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "case_id": "fd3f1c2b-def6-5505-a37d-ad6297eb6219",
+  "fields": {
+    "code": "HW-003",
+    "design": {
+      "cleanup": "断开夹具并放电",
+      "criteria": [
+        {
+          "evidence": "端点电阻矩阵",
+          "id": "C01",
+          "rule": "对应路径满足批准导通限，DM与DP无互换、无短接，USB1-4及屏蔽地连地",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "曲线、激励上限及夹具基线",
+          "id": "C02",
+          "rule": "两线各极性均在批准I-V包络内，无短地；此项不判浪涌耐受",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；USB1-2 D−至U1-17 PA11；3 D+至18 PA12；D5-1/2/3=DM/DP/GND"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D5",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐线核对连接器、保护器及MCU",
+          "evidence": "端点电阻矩阵",
+          "expected": "对应路径满足批准导通限，DM与DP无互换、无短接，USB1-4及屏蔽地连地",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "限能双向扫DM、DP对地并比较在板保护曲线",
+          "evidence": "曲线、激励上限及夹具基线",
+          "expected": "两线各极性均在批准I-V包络内，无短地；此项不判浪涌耐受",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 对应路径满足批准导通限，DM与DP无互换、无短接，USB1-4及屏蔽地连地\nC02 两线各极性均在批准I-V包络内，无短地；此项不判浪涌耐受",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；断电无主机，USB转接板，补偿线阻\n执行条件：缺ESD器件引脚资料、低能量测试条件或在板特征窗口则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P1",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / USB1, D5, U1",
+    "steps": "S01 逐线核对连接器、保护器及MCU\nS02 限能双向扫DM、DP对地并比较在板保护曲线",
+    "suite": "首板电气 · CH32_52770",
+    "title": "USB1数据极性及D5防护接线"
+  }
+}

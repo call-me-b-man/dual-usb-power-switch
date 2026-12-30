@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "a8043109-e329-52cf-9d33-49e75ecdb075",
+  "fields": {
+    "code": "HW-004",
+    "design": {
+      "cleanup": "拔源并复测残压",
+      "criteria": [
+        {
+          "evidence": "引脚Ω表及接线照",
+          "id": "C01",
+          "rule": "两下拉各在BOM容差内，CC之间符合两支路串联等效，无直接短接，电源地脚逐一相符",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "两方向CC/VBUS/MCU波形",
+          "id": "C02",
+          "rule": "有效CC随方向交换且落入批准窗口，两方向均只取标称5V且在批准输入范围内，MCU轨低于断电上限",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；A5/B5各4.7kΩ下拉；A9/B9=EXT_5V_IN；A12/B12及EH接地"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R10",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R11",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D4",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "分测两CC至地、彼此间阻值及VBUS与地脚归属",
+          "evidence": "引脚Ω表及接线照",
+          "expected": "两下拉各在BOM容差内，CC之间符合两支路串联等效，无直接短接，电源地脚逐一相符",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "正插、断开放电、反插，分别捕获CC和VBUS",
+          "evidence": "两方向CC/VBUS/MCU波形",
+          "expected": "有效CC随方向交换且落入批准窗口，两方向均只取标称5V且在批准输入范围内，MCU轨低于断电上限",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 两下拉各在BOM容差内，CC之间符合两支路串联等效，无直接短接，电源地脚逐一相符\nC02 有效CC随方向交换且落入批准窗口，两方向均只取标称5V且在批准输入范围内，MCU轨低于断电上限",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；断电，USB1悬空，输出空载，先确认输入无短路\n执行条件：需已核定电阻容差、CC识别窗口及限流5V源模拟器；任缺阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / USB2, R10, R11, D4",
+    "steps": "S01 分测两CC至地、彼此间阻值及VBUS与地脚归属\nS02 正插、断开放电、反插，分别捕获CC和VBUS",
+    "suite": "首板电气 · CH32_52770",
+    "title": "USB2双CC下拉与正反插取电"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "case_id": "343226ef-4f5a-5bd3-a599-12576c49482d",
+  "fields": {
+    "code": "FW-001",
+    "design": {
+      "cleanup": "释放 HID 句柄和租约；不改变供电掩码",
+      "criteria": [
+        {
+          "evidence": "设备属性、序列号、能力和接口信息",
+          "id": "identity",
+          "rule": "唯一目标为 CAFE:4005，24 位十六进制序列号，Usage Page/Usage 为 FF00/01，Windows 双向报告长度均为 65 字节",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "带序号和长度的三份原始报告",
+          "id": "reply",
+          "rule": "三次线上应答各 64 字节，前五字节依次为 5A 01 对应序号 01 00；错序或错误响应 0 次",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        },
+        {
+          "evidence": "偏移值、比对结果、原始字节",
+          "id": "state",
+          "rule": "偏移 5=03；6 在 0..3 且三次不变；7=1；8..11 小端值 1200..460800；20=0；21=1；22..63 全零",
+          "source": "CH32-USB-1.1",
+          "step_id": "S03"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "CAFE:4005；Usage FF00:01；无编号；A5 01 seq 01 后补零至 64 字节；FE、FF、00 三个序号"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB §1",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "USB §2",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "枚举并打开正常 HID，读取设备属性与报告能力",
+          "evidence": "设备属性、序列号、能力和接口信息",
+          "expected": "唯一目标为 CAFE:4005，24 位十六进制序列号，Usage Page/Usage 为 FF00/01，Windows 双向报告长度均为 65 字节",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "依序发送三次查询并读取原始响应",
+          "evidence": "带序号和长度的三份原始报告",
+          "expected": "三次线上应答各 64 字节，前五字节依次为 5A 01 对应序号 01 00；错序或错误响应 0 次",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "逐帧解码状态并比较",
+          "evidence": "偏移值、比对结果、原始字节",
+          "expected": "偏移 5=03；6 在 0..3 且三次不变；7=1；8..11 小端值 1200..460800；20=0；21=1；22..63 全零",
+          "id": "S03",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "identity 唯一目标为 CAFE:4005，24 位十六进制序列号，Usage Page/Usage 为 FF00/01，Windows 双向报告长度均为 65 字节\nreply 三次线上应答各 64 字节，前五字节依次为 5A 01 对应序号 01 00；错序或错误响应 0 次\nstate 偏移 5=03；6 在 0..3 且三次不变；7=1；8..11 小端值 1200..460800；20=0；21=1；22..63 全零",
+    "preconditions": "仅一块正常模式样机，CDC 关闭；稳定供电，停止其他 HID 写入，固定输出状态，当前串口参数合法\n执行条件：独占 Windows HID，使用自动评估器 ai-hid-status，先取得板卡租约\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / USB §1, USB §2",
+    "steps": "S01 枚举并打开正常 HID，读取设备属性与报告能力\nS02 依序发送三次查询并读取原始响应\nS03 逐帧解码状态并比较",
+    "suite": "实机联调 · ai_v1",
+    "title": "Windows HID 只读查询与序号回绕"
+  }
+}

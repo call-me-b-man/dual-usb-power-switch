@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "c37bfe40-4dbf-53a4-9090-4ae9febe7880",
+  "fields": {
+    "code": "HW-020",
+    "design": {
+      "cleanup": "先高阻撤串口，再双关断源",
+      "criteria": [
+        {
+          "evidence": "电源域衰减与引脚电流",
+          "id": "C01",
+          "rule": "H1-1仍在MCU工作带，DE在规定时间内落入断电窗，输出漏电及注入电流均合规",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "激励限流记录、DE峰值及恢复波形",
+          "id": "C02",
+          "rule": "DE未被寄生抬升越限；恢复后DE回工作带且PA2至H1-3边沿同相、幅度达接收门限",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；A开→双关→B开，USB2有电；PA2空闲高，H1-2按批准弱激励低/高"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "H1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U5",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "双关后测H1-1、两器件VCCB、H1-3及PA2支路电流",
+          "evidence": "电源域衰减与引脚电流",
+          "expected": "H1-1仍在MCU工作带，DE在规定时间内落入断电窗，输出漏电及注入电流均合规",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "在批准部分掉电条件下切换H1-2，撤激励后开启B复测传输边沿",
+          "evidence": "激励限流记录、DE峰值及恢复波形",
+          "expected": "DE未被寄生抬升越限；恢复后DE回工作带且PA2至H1-3边沿同相、幅度达接收门限",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 H1-1仍在MCU工作带，DE在规定时间内落入断电窗，输出漏电及注入电流均合规\nC02 DE未被寄生抬升越限；恢复后DE回工作带且PA2至H1-3边沿同相、幅度达接收门限",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；USB1限流，H1-1仅测量，外部激励默认高阻\n执行条件：需部分掉电容许条件、Ioff及钳位电流、残压限和限流隔离夹具；未确认耐受则禁止注入并阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / H1, U2, U3, U4, U5",
+    "steps": "S01 双关后测H1-1、两器件VCCB、H1-3及PA2支路电流\nS02 在批准部分掉电条件下切换H1-2，撤激励后开启B复测传输边沿",
+    "suite": "首板电气 · CH32_52770",
+    "title": "UART单域失电与信号脚寄生供电"
+  }
+}

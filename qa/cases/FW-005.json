@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case_id": "c280e6eb-b977-57c4-93ba-1cfa93b97b53",
+  "fields": {
+    "code": "FW-005",
+    "design": {
+      "cleanup": "释放背压，排空旧数据并恢复串口和电源",
+      "criteria": [
+        {
+          "evidence": "双向字节流、序号表、计数器和总线事件",
+          "id": "C01",
+          "rule": "正常阶段每向 4096 B 完全相同；128 次查询均正确匹配，无错误、拒绝或重新枚举",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "IN 调度、溢出前后状态及新同步帧；未建立背压或未诱发溢出则阻塞",
+          "id": "C02",
+          "rule": "背压期间 16 次 HID 应答正确；确有 UART 溢出时偏移 12..15 增加；排空后新同步帧匹配且 HID 继续工作",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "115200 8N1；双向各 4096B 带序号帧，每 32B 一次 HID 查询；背压阶段额外 16 次查询"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB §3",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "USB §2",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "并发读写并一问一答查询 HID，分别比对两方向",
+          "evidence": "双向字节流、序号表、计数器和总线事件",
+          "expected": "正常阶段每向 4096 B 完全相同；128 次查询均正确匹配，无错误、拒绝或重新枚举",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "暂停主机读取直至确认积压，对端持续送数据直至板端溢出；查询后恢复读取并发新同步帧",
+          "evidence": "IN 调度、溢出前后状态及新同步帧；未建立背压或未诱发溢出则阻塞",
+          "expected": "背压期间 16 次 HID 应答正确；确有 UART 溢出时偏移 12..15 增加；排空后新同步帧匹配且 HID 继续工作",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 正常阶段每向 4096 B 完全相同；128 次查询均正确匹配，无错误、拒绝或重新枚举\nC02 背压期间 16 次 HID 应答正确；确有 UART 溢出时偏移 12..15 增加；排空后新同步帧匹配且 HID 继续工作",
+    "preconditions": "设备侧有效供电，无流控，初始记录错误和拒绝计数；主机写入有节流\n执行条件：双向 UART 对端和可暂停读端的主机\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / USB §3, USB §2",
+    "steps": "S01 并发读写并一问一答查询 HID，分别比对两方向\nS02 暂停主机读取直至确认积压，对端持续送数据直至板端溢出；查询后恢复读取并发新同步帧",
+    "suite": "实机联调 · ai_v1",
+    "title": "双向 CDC 与 HID 并发及背压解除"
+  }
+}

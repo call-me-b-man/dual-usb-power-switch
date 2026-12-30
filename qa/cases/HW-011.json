@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "case_id": "648d4d27-d423-527c-abdb-41f341c21086",
+  "fields": {
+    "code": "HW-011",
+    "design": {
+      "cleanup": "双关，按批准泄放方式放电",
+      "criteria": [
+        {
+          "evidence": "原始波形及交点读数",
+          "id": "C01",
+          "rule": "两路各负载实测均落入对应批准时序带，VGS及浪涌不越限；不把RC乘积当关断时间",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "间隔、残压及峰值表",
+          "id": "C02",
+          "rule": "各间隔残压和冲击符合对应包络，重开进入导通窗且另路无越限脉冲",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；R1/R2=470Ω，R13/R5=51kΩ，C1/C2跨栅源及C17/C8对地各4.7µF；空载和批准负载"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "Q1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R13",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R5",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C17",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C8",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "分别执行关→开→关，按规定电平交点量延迟、斜率与放电时间",
+          "evidence": "原始波形及交点读数",
+          "expected": "两路各负载实测均落入对应批准时序带，VGS及浪涌不越限；不把RC乘积当关断时间",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "在批准最短关断间隔重开，再延长至完全放电重开",
+          "evidence": "间隔、残压及峰值表",
+          "expected": "各间隔残压和冲击符合对应包络，重开进入导通窗且另路无越限脉冲",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 两路各负载实测均落入对应批准时序带，VGS及浪涌不越限；不把RC乘积当关断时间\nC02 各间隔残压和冲击符合对应包络，重开进入导通窗且另路无越限脉冲",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；双源限流，EN触发，同时采VGS、输出及输入电流\n执行条件：需实装RC容差、批准负载/最短间隔、开关时序、浪涌与残压包络；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / Q1, Q3, R1, R2, R13, R5, C1, C2, C17, C8",
+    "steps": "S01 分别执行关→开→关，按规定电平交点量延迟、斜率与放电时间\nS02 在批准最短关断间隔重开，再延长至完全放电重开",
+    "suite": "首板电气 · CH32_52770",
+    "title": "栅源RC、输出充放电与快速重开"
+  }
+}

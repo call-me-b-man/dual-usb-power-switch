@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "10063849-431a-5815-b604-812669fb10ff",
+  "fields": {
+    "code": "PRD-004",
+    "design": {
+      "cleanup": "关闭串口，移除外设并恢复原接法。",
+      "criteria": [
+        {
+          "evidence": "系统版本、设备标识、端口、驱动及收发原件",
+          "id": "C01",
+          "rule": "各基准设备可枚举，两方向逐字节等于发送样本；基准无效的组合阻塞对照",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "经A枚举树、端口映射及字节差异表",
+          "id": "C02",
+          "rule": "外设标识与直连匹配，存在可用COM/tty，两方向无差异；不要求端口号相同",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "至少3款含USB转串口线，逐款覆盖Windows和Linux；按设备支持配置记录波特率、帧格式及双向不同字节样本；排除裸TTL/RS-232。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R01",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T01",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§4.4",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.2",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "直接接PC，读取描述符、驱动和COM/tty并双向发送",
+          "evidence": "系统版本、设备标识、端口、驱动及收发原件",
+          "expected": "各基准设备可枚举，两方向逐字节等于发送样本；基准无效的组合阻塞对照",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "同设备改接A，沿用原驱动复测",
+          "evidence": "经A枚举树、端口映射及字节差异表",
+          "expected": "外设标识与直连匹配，存在可用COM/tty，两方向无差异；不要求端口号相同",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 各基准设备可枚举，两方向逐字节等于发送样本；基准无效的组合阻塞对照\nC02 外设标识与直连匹配，存在可用COM/tty，两方向无差异；不要求端口号相同",
+    "preconditions": "同一PC端口、同一设备、同一驱动和串口对端配对测试；A有效供电。\n执行条件：选定Windows/Linux版本、原驱动及至少3款设备；目标：现板内建CDC ACM不能证明外接USB设备透传。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R01, T01, §4.4, §7.2",
+    "steps": "S01 直接接PC，读取描述符、驱动和COM/tty并双向发送\nS02 同设备改接A，沿用原驱动复测",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "旧USB串口直连与经A口双向通信对照"
+  }
+}

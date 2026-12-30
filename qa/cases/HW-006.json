@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "case_id": "d032f2fe-66c9-54cf-9cf0-4b7d97a4a6ac",
+  "fields": {
+    "code": "HW-006",
+    "design": {
+      "cleanup": "切断USB1并核实放电",
+      "criteria": [
+        {
+          "evidence": "电源日志与启动波形",
+          "id": "C01",
+          "rule": "输入及浪涌在批准包络内，未触发限流，U5输出进入3.3V允许带；越停机限立即切断",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "两轮轨压和输出峰值",
+          "id": "C02",
+          "rule": "两电源脚均在批准3.3V带内且压差合规，两次均无输出超过关断包络",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；USB1标称5V；U5-3入、2出；U1-5 VDDA、16 VDD、15 VSS"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "F1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U5",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C14",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C13",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "从放电态按批准斜率上电，捕获输入电流及U5两端",
+          "evidence": "电源日志与启动波形",
+          "expected": "输入及浪涌在批准包络内，未触发限流，U5输出进入3.3V允许带；越停机限立即切断",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "稳态同步测VDDA、VDD及两路输出，再断电复上",
+          "evidence": "两轮轨压和输出峰值",
+          "expected": "两电源脚均在批准3.3V带内且压差合规，两次均无输出超过关断包络",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 输入及浪涌在批准包络内，未触发限流，U5输出进入3.3V允许带；越停机限立即切断\nC02 两电源脚均在批准3.3V带内且压差合规，两次均无输出超过关断包络",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；无USB2、调试器、串口及负载；限流源带硬切断，差分采集\n执行条件：需静态安全检查、批准空载电流与停机限值、3.3V窗口及上升包络；缺则禁上电\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / USB1, F1, U5, C14, C13, U1",
+    "steps": "S01 从放电态按批准斜率上电，捕获输入电流及U5两端\nS02 稳态同步测VDDA、VDD及两路输出，再断电复上",
+    "suite": "首板电气 · CH32_52770",
+    "title": "USB1限流首电及MCU供电链"
+  }
+}

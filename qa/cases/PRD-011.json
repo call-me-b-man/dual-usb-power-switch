@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "case_id": "30b32921-b682-54ef-a614-c5f1a2e83188",
+  "fields": {
+    "code": "PRD-011",
+    "design": {
+      "cleanup": "卸载后移除外接，恢复初态。",
+      "criteria": [
+        {
+          "evidence": "路径图、同步波形、输入电流与USB查询日志",
+          "id": "C01",
+          "rule": "10/10次共用域物理断开、双口均掉电，适配器输入仍有效，PC控制器持续在线可查",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "逐轮回执、电压电流波形及主机事件",
+          "id": "C02",
+          "rule": "每次单开返回总电源关闭且无意外复电；10次明确总开均由外接恢复双口，PC无掉线",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "10次总关→查询→尝试单开→总开；同步观测5V IN、共用域、A/B、PC。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R03",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§4.2",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§8.2",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐轮总关并查询来源和实际状态",
+          "evidence": "路径图、同步波形、输入电流与USB查询日志",
+          "expected": "10/10次共用域物理断开、双口均掉电，适配器输入仍有效，PC控制器持续在线可查",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "逐轮分别尝试开A和B，随后总开",
+          "evidence": "逐轮回执、电压电流波形及主机事件",
+          "expected": "每次单开返回总电源关闭且无意外复电；10次明确总开均由外接恢复双口，PC无掉线",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 10/10次共用域物理断开、双口均掉电，适配器输入仍有效，PC控制器持续在线可查\nC02 每次单开返回总电源关闭且无意外复电；10次明确总开均由外接恢复双口，PC无掉线",
+    "preconditions": "HOST保持在线，侧接合格5V适配器，确认负载由外接承担，两口开。\n执行条件：需外接预算、共用域测点、有效及掉电界限和观察窗；目标：现板无适配器检测、自动优先切换和电压采样，独立总控待证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R03, R04, R05, T02, §4.2, §7.1, §8.2",
+    "steps": "S01 逐轮总关并查询来源和实际状态\nS02 逐轮分别尝试开A和B，随后总开",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "外接5V供电物理总关与总开10次"
+  }
+}

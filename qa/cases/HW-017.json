@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "case_id": "ea0827d3-cfb9-53d1-8c4b-a850e2b1d8b4",
+  "fields": {
+    "code": "HW-017",
+    "design": {
+      "cleanup": "断开探头和输入",
+      "criteria": [
+        {
+          "evidence": "针序照片与Ω矩阵",
+          "id": "C01",
+          "rule": "对应端满足批准导通限，相邻异网无短接，针1不接5V",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "VTref/VDD及反向电流轨迹",
+          "id": "C02",
+          "rule": "有电时参考与VDD压差合规，撤源后回流及VDD残压不超批准限，无探头维持供电",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；J2-1 MCU 3V3、2 SWDIO至U1-19、3 SWCLK至20、4 GND"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "J2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U5",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐针对照MCU测通断及相邻短接",
+          "evidence": "针序照片与Ω矩阵",
+          "expected": "对应端满足批准导通限，相邻异网无短接，针1不接5V",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "接只读参考探头，USB1上电后撤源，测针1与MCU电流电压",
+          "evidence": "VTref/VDD及反向电流轨迹",
+          "expected": "有电时参考与VDD压差合规，撤源后回流及VDD残压不超批准限，无探头维持供电",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 对应端满足批准导通限，相邻异网无短接，针1不接5V\nC02 有电时参考与VDD压差合规，撤源后回流及VDD残压不超批准限，无探头维持供电",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；先断电验线，禁用探头供电，无下载操作\n执行条件：需确认仅感测VTref的探头、掉电高阻能力、反向电流及残压限；缺则不得接调试器\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / J2, U1, U5",
+    "steps": "S01 逐针对照MCU测通断及相邻短接\nS02 接只读参考探头，USB1上电后撤源，测针1与MCU电流电压",
+    "suite": "首板电气 · CH32_52770",
+    "title": "J2针序与调试参考防倒供"
+  }
+}

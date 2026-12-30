@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "case_id": "a18eb302-88a3-5c3e-bd24-63c4ebbc021f",
+  "fields": {
+    "code": "HW-013",
+    "design": {
+      "cleanup": "双关断源，恢复源标称设置",
+      "criteria": [
+        {
+          "evidence": "各交接点同步波形及电流方向",
+          "id": "C01",
+          "rule": "共阴符合实测导通支路压降，DE在批准3.3V动态窗，反向电流合规；不要求均流或固定优先级",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "两轨极值与恢复时间",
+          "id": "C02",
+          "rule": "DE按批准时间掉电后恢复至3.3V带，MCU始终在工作带",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；A→AB→B→AB→A→全关；交换两源允许高低工作点后复测"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "D1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C9",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C11",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U3",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "保持至少一路有效执行交接，测两阳极、共阴、U4-3及两支路电流",
+          "evidence": "各交接点同步波形及电流方向",
+          "expected": "共阴符合实测导通支路压降，DE在批准3.3V动态窗，反向电流合规；不要求均流或固定优先级",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "全关后测DE和MCU，再单开B",
+          "evidence": "两轨极值与恢复时间",
+          "expected": "DE按批准时间掉电后恢复至3.3V带，MCU始终在工作带",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 共阴符合实测导通支路压降，DE在批准3.3V动态窗，反向电流合规；不要求均流或固定优先级\nC02 DE按批准时间掉电后恢复至3.3V带，MCU始终在工作带",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；USB1持续供MCU，USB2独立限流，两源均在批准5V范围\n执行条件：需批准源差、U4压差及DE稳态/瞬态/掉电窗和电流限制；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P1",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / D1, D3, U4, C9, C11, U2, U3",
+    "steps": "S01 保持至少一路有效执行交接，测两阳极、共阴、U4-3及两支路电流\nS02 全关后测DE和MCU，再单开B",
+    "suite": "首板电气 · CH32_52770",
+    "title": "双路并供时U4交接与掉电"
+  }
+}

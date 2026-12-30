@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "case_id": "433b5db8-e504-4128-a66f-83a492e43f61",
+  "fields": {
+    "code": "USB-002",
+    "design": {
+      "cleanup": "回收仿真进程、关闭文件，保留原始日志。实物插拔与电气行为阻塞。",
+      "criteria": [
+        {
+          "evidence": "stdout mounted",
+          "id": "mounted",
+          "rule": "成功配置 mounted=1",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout cdc",
+          "id": "cdc",
+          "rule": "并发 CDC 回环正确 cdc=1",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout hid",
+          "id": "hid",
+          "rule": "并发 HID 查询响应正确 hid=1；所有 HID 应答[21]=1",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout blocked",
+          "id": "blocked",
+          "rule": "CDC 满时 HID 仍回复 blocked=1",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout recovery",
+          "id": "recovery",
+          "rule": "总线复位后重新配置并收发 recovery=1",
+          "source": "",
+          "step_id": "exercise"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "sim",
+          "value": "firmware/build-sim/usb-sim"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB-SIM",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "运行测试器，依次配置、CDC/HID并发、填满CDC、总线复位和重新收发",
+          "evidence": "原始标准输出、错误输出、进程退出码和SHA256",
+          "expected": "五字段全1且正常退出，容差0",
+          "id": "exercise",
+          "parameter_ids": [
+            "sim"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 TinyUSB + mock DCD",
+          "versions": "52770 V1.0 / CH32-USB-1.1 SHA256 见运行记录"
+        }
+      ]
+    },
+    "expected": "有效单行 mounted=1 cdc=1 hid=1 blocked=1 recovery=1 且退出码0；有效证据中0或非零退出失败；无有效证据阻塞。 所有 HID 响应[21]=1。",
+    "preconditions": "收到测试器就绪通知；Ubuntu-20.04 可执行 usb-sim，记录源码和二进制摘要；无硬件。",
+    "priority": "P0",
+    "requirement": "CH32-USB-1.1 / TA-DESIGN 1.1.0 / 52770 V1.0",
+    "steps": "运行一次冻结的主机测试器，采集 stdout、stderr、退出码；严格核对单行五字段。",
+    "suite": "USB host simulation",
+    "title": "TinyUSB 真设备栈与模拟 DCD：并发、背压与复位恢复"
+  }
+}

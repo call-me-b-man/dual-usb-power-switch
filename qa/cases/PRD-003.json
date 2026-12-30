@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "d5c4014c-282c-5436-b2ea-652a04c79509",
+  "fields": {
+    "code": "PRD-003",
+    "design": {
+      "cleanup": "卸力、拔线，隔离损伤件。",
+      "criteria": [
+        {
+          "evidence": "计数、前后间隙和连接记录",
+          "id": "C01",
+          "rule": "达到批准次数；相对初态无判定为松动的变化，重新插合后可正常连接",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "力与位移记录、视频及在线日志",
+          "id": "C02",
+          "rule": "过程中无意外脱离，卸载后直插公头不松动，控制链路可用",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "按批准机械工况表逐项记录次数、N、s、位移及测量误差。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R01",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T08",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§2",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§8.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "按表反复插拔并复测HOST配合",
+          "evidence": "计数、前后间隙和连接记录",
+          "expected": "达到批准次数；相对初态无判定为松动的变化，重新插合后可正常连接",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "接侧线按各方向加载再卸载",
+          "evidence": "力与位移记录、视频及在线日志",
+          "expected": "过程中无意外脱离，卸载后直插公头不松动，控制链路可用",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 达到批准次数；相对初态无判定为松动的变化，重新插合后可正常连接\nC02 过程中无意外脱离，卸载后直插公头不松动，控制链路可用",
+    "preconditions": "在T08各代表主机和方向记录初始配合、间隙及在线状态。\n执行条件：待冻结插拔对象、次数、侧向力/方向/保持时间及松动判法；目标：需带实际固定结构的两版样件。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P1",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R01, T08, §2, §8.1",
+    "steps": "S01 按表反复插拔并复测HOST配合\nS02 接侧线按各方向加载再卸载",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "反复插拔及侧线受力后的直插可靠性"
+  }
+}

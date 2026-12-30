@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "case_id": "65dcba7e-b8e7-4719-9752-59ec02a57f0d",
+  "fields": {
+    "code": "USB-001",
+    "design": {
+      "cleanup": "关闭只读输入，保留快照与证据；动态插拔、恢复、资源冲突需实物，阻塞。",
+      "criteria": [
+        {
+          "evidence": "device/config",
+          "id": "layout",
+          "rule": "设备单配置，总长度及接口数一致，CDC IAD 0/1，通信0、数据1、HID2",
+          "source": "",
+          "step_id": "decode"
+        },
+        {
+          "evidence": "config",
+          "id": "eps",
+          "rule": "0中断81；1批量02/82；2中断03/83各64B；数量及方向准确无重复",
+          "source": "",
+          "step_id": "decode"
+        },
+        {
+          "evidence": "config/report",
+          "id": "hid",
+          "rule": "HID报告长度匹配，使用页FF00，无Report ID，输入输出各512位",
+          "source": "",
+          "step_id": "decode"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "elf",
+          "value": "firmware/build-v1/firmware.elf"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "CDC+HID",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "读取冻结ELF并解析描述符链与HID主项",
+          "evidence": "对象偏移、原始十六进制、解析值",
+          "expected": "精确匹配三项判据，容差0",
+          "id": "decode",
+          "parameter_ids": [
+            "elf"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6",
+          "versions": "52770 V1.0 / CH32-USB-1.1 SHA256 见运行记录"
+        }
+      ]
+    },
+    "expected": "所有字段精确匹配；缺失有效证据阻塞",
+    "preconditions": "收到就绪通知；Ubuntu-20.04 最终带符号 ELF；只读快照并记录SHA256",
+    "priority": "P0",
+    "requirement": "CH32-USB-1.1 / TA-DESIGN 1.1.0 / 52770 V1.0",
+    "steps": "提取可加载段中设备、配置、报告对象，按长度遍历并按接口归属解码",
+    "suite": "USB static",
+    "title": "最终ELF复合描述符一致性"
+  }
+}

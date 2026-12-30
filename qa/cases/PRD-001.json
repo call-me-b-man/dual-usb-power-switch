@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "7865524e-5643-5024-8ee2-e72c99130404",
+  "fields": {
+    "code": "PRD-001",
+    "design": {
+      "cleanup": "收回样件，保留版次对应表。",
+      "criteria": [
+        {
+          "evidence": "带样机ID的三视照片及清单",
+          "id": "C01",
+          "rule": "均为一公三母；后端直出A公无尾线，右侧C母，正面左A母、右侧依版本为C母或A母",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "标识近照及评审记录",
+          "id": "C02",
+          "rule": "后、侧、前左、前右依次为HOST、5V IN、A DATA + 5V OUT、B 5V OUT；A+C两C口不同面且输入输出标识明确",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "A+C、A+A；正视、俯视、右侧视；不按示意图比例、材质、灯位判定。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R01",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T08",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§2",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§8.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐版拍三视图并清点接口",
+          "evidence": "带样机ID的三视照片及清单",
+          "expected": "均为一公三母；后端直出A公无尾线，右侧C母，正面左A母、右侧依版本为C母或A母",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "逐口比对丝印和接线定义",
+          "evidence": "标识近照及评审记录",
+          "expected": "后、侧、前左、前右依次为HOST、5V IN、A DATA + 5V OUT、B 5V OUT；A+C两C口不同面且输入输出标识明确",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 均为一公三母；后端直出A公无尾线，右侧C母，正面左A母、右侧依版本为C母或A母\nC02 后、侧、前左、前右依次为HOST、5V IN、A DATA + 5V OUT、B 5V OUT；A+C两C口不同面且输入输出标识明确",
+    "preconditions": "全套采用TA-DESIGN 1.1.0、双路USB控电转接器PRD v0.2（2026-12-24）；逐例登记适用版型、样机ID、硬件/固件及工具版本。CH32-USB-1.1仅作差距参照。\n执行条件：两版带标识的装配样件及三视图；目标：现板USB1/USB2描述不能证明两版整机布局。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R01, T08, §2, §8.1",
+    "steps": "S01 逐版拍三视图并清点接口\nS02 逐口比对丝印和接线定义",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "两版三视图、接口角色与标识评审"
+  }
+}

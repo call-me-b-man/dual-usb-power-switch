@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "case_id": "930331ce-f3c3-5344-8722-2d3c0032cfcb",
+  "fields": {
+    "code": "FW-013",
+    "design": {
+      "cleanup": "恢复基线 A 并验证 CRC、默认输出和应用模式",
+      "criteria": [
+        {
+          "evidence": "工具版本、命令、原始报告、进程日志和 USB 事件",
+          "id": "C01",
+          "rule": "相同 UID 的 4005→4006→4005；偏移从 0 连续，累计数不含填充；FINISH 成功，退出码 0，末次应用查询有效",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "分段摘要、CRC 独立计算值、元数据原始值和收发记录",
+          "id": "C02",
+          "rule": "升级程序未改；应用与 B 镜像完全一致；元数据为长度、反码、IEEE CRC32、31505041（十六进制小端）；双接口均可用",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "从 A 执行 ai-updater.exe flash application.bin 更新为 B；留一包不足 56 B 的合法样本"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "UPDATE §协议",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "UPDATE §布局",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "Windows CLI",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "运行 flash 并跟踪两次重新枚举、每包计数与退出码",
+          "evidence": "工具版本、命令、原始报告、进程日志和 USB 事件",
+          "expected": "相同 UID 的 4005→4006→4005；偏移从 0 连续，累计数不含填充；FINISH 成功，退出码 0，末次应用查询有效",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "独立回读并验证 0..2FFF、3000 起应用及 7FF0..7FFF，再跑双接口冒烟",
+          "evidence": "分段摘要、CRC 独立计算值、元数据原始值和收发记录",
+          "expected": "升级程序未改；应用与 B 镜像完全一致；元数据为长度、反码、IEEE CRC32、31505041（十六进制小端）；双接口均可用",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 相同 UID 的 4005→4006→4005；偏移从 0 连续，累计数不含填充；FINISH 成功，退出码 0，末次应用查询有效\nC02 升级程序未改；应用与 B 镜像完全一致；元数据为长度、反码、IEEE CRC32、31505041（十六进制小端）；双接口均可用",
+    "preconditions": "两个可区分且已核准的 AI01 应用 A/B，记录 UID、版本和散列；停止串口、HID 业务并隔离负载\n执行条件：已授权的专用工程板、可读回 Flash 的独立工具\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / UPDATE §协议, UPDATE §布局, Windows CLI",
+    "steps": "S01 运行 flash 并跟踪两次重新枚举、每包计数与退出码\nS02 独立回读并验证 0..2FFF、3000 起应用及 7FF0..7FFF，再跑双接口冒烟",
+    "suite": "实机联调 · ai_v1",
+    "title": "Windows 一键升级与分区完整性"
+  }
+}

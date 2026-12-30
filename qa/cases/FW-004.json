@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case_id": "cca5b3f2-b12f-5de4-a21d-4f489d25d9a2",
+  "fields": {
+    "code": "FW-004",
+    "design": {
+      "cleanup": "恢复默认格式，排空队列，关输出",
+      "criteria": [
+        {
+          "evidence": "控制包、查询和带时间戳的 UART 波形",
+          "id": "C01",
+          "rule": "每个非法配置在总线上确实送达；偏移 20=1，实际波特率不变，暂停发新字节；恢复后偏移 20=0，55 只发一次",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "两帧起止位、位宽与查询记录",
+          "id": "C02",
+          "rule": "AA 完整以旧速率结束，55 以新速率发送，未混帧；若观察到等待状态应为 2，稳定后为 0",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "1199/460801 bit/s、7E1、8N2 逐项；合法 1200→115200 8N1；55 AA"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB §1",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "USB §2",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "从合法配置依次切到每个非法格式后写入 55；查询并恢复",
+          "evidence": "控制包、查询和带时间戳的 UART 波形",
+          "expected": "每个非法配置在总线上确实送达；偏移 20=1，实际波特率不变，暂停发新字节；恢复后偏移 20=0，55 只发一次",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "1200 发送 AA 中途切至 115200，再提交 55",
+          "evidence": "两帧起止位、位宽与查询记录",
+          "expected": "AA 完整以旧速率结束，55 以新速率发送，未混帧；若观察到等待状态应为 2，稳定后为 0",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 每个非法配置在总线上确实送达；偏移 20=1，实际波特率不变，暂停发新字节；恢复后偏移 20=0，55 只发一次\nC02 AA 完整以旧速率结束，55 以新速率发送，未混帧；若观察到等待状态应为 2，稳定后为 0",
+    "preconditions": "正常串口链路，状态 20=0，无积压；必要时用总线发生器绕过操作系统过滤\n执行条件：可注入 SET_LINE_CODING 的主机和 UART 抓取\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / USB §1, USB §2",
+    "steps": "S01 从合法配置依次切到每个非法格式后写入 55；查询并恢复\nS02 1200 发送 AA 中途切至 115200，再提交 55",
+    "suite": "实机联调 · ai_v1",
+    "title": "串口格式越界、发送中变速与恢复"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "case_id": "dffc2281-f5ab-4884-98ba-48292070e258",
+  "fields": {
+    "code": "USB-004",
+    "design": {
+      "cleanup": "结束仿真进程释放内存，保留日志；无实物。",
+      "criteria": [
+        {
+          "evidence": "stdout format / stderr trace",
+          "id": "format",
+          "rule": "短帧及错魔数返回1，无有效镜像；末包非零填充返回1，进度保持112，正确重发及FINISH可恢复",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout header / stderr trace",
+          "id": "header",
+          "rule": "非法AI01拒绝，镜像无效",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout bounds / stderr trace",
+          "id": "bounds",
+          "rule": "124/129/20468及超大长度拒绝，不越界",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout order / stderr trace",
+          "id": "order",
+          "rule": "无BEGIN、非连续偏移、未完成FINISH返回2，无有效镜像",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout flash / stderr trace",
+          "id": "flash",
+          "rule": "擦写失败返回3，无有效镜像",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout crc / stderr trace",
+          "id": "crc",
+          "rule": "CRC错FINISH返回4，无有效镜像",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout power / stderr trace",
+          "id": "power",
+          "rule": "中途及全量未FINISH断电，重启仍无效；元数据前12字节落盘、提交字未写时断电，重启仍无效",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout minimum / stderr trace",
+          "id": "minimum",
+          "rule": "128B末包16B，FINISH前无效，完成后镜像有效、数据精确",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout maximum / stderr trace",
+          "id": "maximum",
+          "rule": "20464B同样验证进度、边界与完整性",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout damage / stderr trace",
+          "id": "damage",
+          "rule": "成功后破坏数据，image_valid为假",
+          "source": "",
+          "step_id": "exercise"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "sim",
+          "value": "firmware/build-sim/update-sim"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "HID-UPDATE",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "B5 01 seq cmd 64B LE：BEGIN长度@4 CRC@8 前8字节@12，DATA连续offset@4 数据@8 每次56B末包补零，FINISH其余零。分场景注入异常并重启。",
+          "evidence": "stdout 分项及 stderr 响应与 Flash 日志、摘要",
+          "expected": "5B 01 seq cmd status，已写字节LE32@8，状态0成功1格式2状态或范围3Flash4 CRC，逐字节匹配，无有效证据阻塞。",
+          "id": "exercise",
+          "parameter_ids": [
+            "sim"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 boot/update.c",
+          "versions": "52770 V1.0 / CH32-USB-1.1 SHA256 见运行记录"
+        }
+      ]
+    },
+    "expected": "5B 01 seq cmd status，已写字节LE32@8，状态0成功1格式2状态或范围3Flash4 CRC，逐字节匹配，无有效证据阻塞。",
+    "preconditions": "Ubuntu-20.04；20 KiB 全FF模拟Flash，只能清位；zlib IEEE CRC32；首8字节6F 00 00 10 41 49 30 31。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / CH32-USB-1.1 / 驻留升级协议 B5 v1",
+    "steps": "B5 01 seq cmd 64B LE：BEGIN长度@4 CRC@8 前8字节@12，DATA连续offset@4 数据@8 每次56B末包补零，FINISH其余零。分场景注入异常并重启。",
+    "suite": "USB host simulation",
+    "title": "驻留 HID 升级程序：Flash 写入、断电及镜像有效性"
+  }
+}

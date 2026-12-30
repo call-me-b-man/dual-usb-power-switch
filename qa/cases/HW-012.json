@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "case_id": "f3bab1f8-1cef-57fa-b45d-093fe3e0df9b",
+  "fields": {
+    "code": "HW-012",
+    "design": {
+      "cleanup": "关闭输入并撤测流夹具",
+      "criteria": [
+        {
+          "evidence": "两组VAK、支路电流及温度",
+          "id": "C01",
+          "rule": "每轮只有对应支路正向供电，压降符合实装件工作点范围，U4输入在工作窗",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "反向读数及共阴放电曲线",
+          "id": "C02",
+          "rule": "关侧漏电与输出均不超批准关断限，双关后共阴在规定时间内降至断电窗",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；CH1→D3、CH2→D1，共阴至U4-2；仅A、仅B、双关"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "D3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C10",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C12",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "H3",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "轮换单开，测导通支路电流与阳极减阴极压差",
+          "evidence": "两组VAK、支路电流及温度",
+          "expected": "每轮只有对应支路正向供电，压降符合实装件工作点范围，U4输入在工作窗",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "测关侧反向电流和关侧H3，再关两路观察共阴放电",
+          "evidence": "反向读数及共阴放电曲线",
+          "expected": "关侧漏电与输出均不超批准关断限，双关后共阴在规定时间内降至断电窗",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 每轮只有对应支路正向供电，压降符合实装件工作点范围，U4输入在工作窗\nC02 关侧漏电与输出均不超批准关断限，双关后共阴在规定时间内降至断电窗",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；双源限流，禁从H1供电，测共阴节点及两阳极，确认重叠网标\n执行条件：需支路测流能力、B0540WS对应温度电流的正反向限值、U4输入范围；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / D3, D1, U4, C10, C12, H3",
+    "steps": "S01 轮换单开，测导通支路电流与阳极减阴极压差\nS02 测关侧反向电流和关侧H3，再关两路观察共阴放电",
+    "suite": "首板电气 · CH32_52770",
+    "title": "D3/D1单支路或供电与反向隔离"
+  }
+}

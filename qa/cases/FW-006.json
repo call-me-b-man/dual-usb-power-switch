@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "case_id": "b524a643-2bd5-52b2-84a4-6e2d54818ecd",
+  "fields": {
+    "code": "FW-006",
+    "design": {
+      "cleanup": "发 02 03 00 关两路；实测安全后断开",
+      "criteria": [
+        {
+          "evidence": "逐向量请求响应、EN 电平和沿计数",
+          "id": "C01",
+          "rule": "所有组合状态码 00，映射 03，命令状态为 (原状态 AND 掩码反码) OR 值；未选中位不动，重复请求无新边沿",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "共时基 EN_A/EN_B 波形与序号；分辨率不足阻塞",
+          "id": "C02",
+          "rule": "旧 EN 下降不晚于新 EN 上升；报告命令状态与 GPIO 一致，不据此判定实际 VBUS 或死区",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "初态 00/01/02/03；每态分别应用掩码 01/02/03 及其全部合法子值，命令均重复一次；HID 以十六进制表示；bit0=A，bit1=B。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB §2",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "PB1",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "PA7",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "预置各初态后发送设置，复发同一请求；分别查询",
+          "evidence": "逐向量请求响应、EN 电平和沿计数",
+          "expected": "所有组合状态码 00，映射 03，命令状态为 (原状态 AND 掩码反码) OR 值；未选中位不动，重复请求无新边沿",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "单独捕获 01→02、02→01 两次全掩码切换并对齐应答",
+          "evidence": "共时基 EN_A/EN_B 波形与序号；分辨率不足阻塞",
+          "expected": "旧 EN 下降不晚于新 EN 上升；报告命令状态与 GPIO 一致，不据此判定实际 VBUS 或死区",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 所有组合状态码 00，映射 03，命令状态为 (原状态 AND 掩码反码) OR 值；未选中位不动，重复请求无新边沿\nC02 旧 EN 下降不晚于新 EN 上升；报告命令状态与 GPIO 一致，不据此判定实际 VBUS 或死区",
+    "preconditions": "空载两源，初始全关，已验证逻辑电平窗口和采样分辨率；独占 HID\n执行条件：可同步捕获两个 EN，已确认两路安全空载\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / USB §2, PB1, PA7",
+    "steps": "S01 预置各初态后发送设置，复发同一请求；分别查询\nS02 单独捕获 01→02、02→01 两次全掩码切换并对齐应答",
+    "suite": "实机联调 · ai_v1",
+    "title": "双路 HID 掩码、幂等及跨路顺序"
+  }
+}

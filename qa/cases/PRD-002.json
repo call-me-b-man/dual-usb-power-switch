@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "a427dac8-6d59-52eb-b658-7fa9a8667eab",
+  "fields": {
+    "code": "PRD-002",
+    "design": {
+      "cleanup": "卸载设备后拔线，恢复邻口。",
+      "criteria": [
+        {
+          "evidence": "各组合照片、插接表和枚举日志",
+          "id": "C01",
+          "rule": "各插头均能插到底、独立插拔，原在用接口无阻挡或意外掉线",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "带标尺照片、线材规格和定版评审时间",
+          "id": "C02",
+          "rule": "无挤压、顶出、遮挡，实测弯曲半径满足所选线材要求；干涉评审完成后方可定打样或开模尺寸",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "两版×台式机/笔记本/USB集线器×水平/竖直口；记录口距、线型和方向。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R01",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T08",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§2",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§8.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐组合直插HOST并接满前口，插拔邻口设备",
+          "evidence": "各组合照片、插接表和枚举日志",
+          "expected": "各插头均能插到底、独立插拔，原在用接口无阻挡或意外掉线",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "插入右侧电源线并按实际走线弯折，复查邻口",
+          "evidence": "带标尺照片、线材规格和定版评审时间",
+          "expected": "无挤压、顶出、遮挡，实测弯曲半径满足所选线材要求；干涉评审完成后方可定打样或开模尺寸",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 各插头均能插到底、独立插拔，原在用接口无阻挡或意外掉线\nC02 无挤压、顶出、遮挡，实测弯曲半径满足所选线材要求；干涉评审完成后方可定打样或开模尺寸",
+    "preconditions": "邻口接可持续通信的设备，先确认无转接器时正常。\n执行条件：确认代表机型、邻口插头和线材允许弯折条件；目标：需整机外壳样件。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R01, T08, §2, §8.1",
+    "steps": "S01 逐组合直插HOST并接满前口，插拔邻口设备\nS02 插入右侧电源线并按实际走线弯折，复查邻口",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "直插干涉、邻口占用与侧线弯折"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "case_id": "eedf308c-26ab-519c-b8d7-1778c2f6a144",
+  "fields": {
+    "code": "FW-002",
+    "design": {
+      "cleanup": "关闭两接口并断开样机",
+      "criteria": [
+        {
+          "evidence": "设备树、接口路径、序列号和描述符转储",
+          "id": "C01",
+          "rule": "每次同一物理父设备下仅一个 COM/ttyACM 和一个自定义 HID；CAFE:4005，24 位十六进制 UID 跨插拔和系统不变",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "USB 抓包、打开顺序、查询应答和串口句柄结果",
+          "id": "C02",
+          "rule": "IAD 0/1，81 IN 16B，02/82 64B，接口 2 的 03/83 64B 周期 1ms，HID 无 Report ID；两种顺序均可查询且 CDC 可打开",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "Windows、Linux 各冷插一次、热插一次；读取 Device/Config/Report"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB §1",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "U1",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "USB1",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "USB1 插入，按 UID 关联操作系统设备树和总线描述符",
+          "evidence": "设备树、接口路径、序列号和描述符转储",
+          "expected": "每次同一物理父设备下仅一个 COM/ttyACM 和一个自定义 HID；CAFE:4005，24 位十六进制 UID 跨插拔和系统不变",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "解析接口和端点；分别先开 HID 和先开串口并交换数据",
+          "evidence": "USB 抓包、打开顺序、查询应答和串口句柄结果",
+          "expected": "IAD 0/1，81 IN 16B，02/82 64B，接口 2 的 03/83 64B 周期 1ms，HID 无 Report ID；两种顺序均可查询且 CDC 可打开",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 每次同一物理父设备下仅一个 COM/ttyACM 和一个自定义 HID；CAFE:4005，24 位十六进制 UID 跨插拔和系统不变\nC02 IAD 0/1，81 IN 16B，02/82 64B，接口 2 的 03/83 64B 周期 1ms，HID 无 Report ID；两种顺序均可查询且 CDC 可打开",
+    "preconditions": "同一块空载板，记录主机控制器、系统构建及驱动版本；无其他同号设备\n执行条件：双系统实机、USB 总线捕获和枚举工具\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / USB §1, U1, USB1",
+    "steps": "S01 USB1 插入，按 UID 关联操作系统设备树和总线描述符\nS02 解析接口和端点；分别先开 HID 和先开串口并交换数据",
+    "suite": "实机联调 · ai_v1",
+    "title": "Windows 与 Linux 复合设备枚举、唯一性"
+  }
+}

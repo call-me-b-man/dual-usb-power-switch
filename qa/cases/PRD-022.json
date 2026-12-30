@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "3262038b-01fc-54e9-92de-feb2a7c587e5",
+  "fields": {
+    "code": "PRD-022",
+    "design": {
+      "cleanup": "卸载并复原供电。",
+      "criteria": [
+        {
+          "evidence": "两输入电流、双轨波形和原因码时间线",
+          "id": "C01",
+          "rule": "输出保持或进入关闭，无超额转供PC；明确报告外接丢失导致预算不足，控制器仍可查",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "重试回执、恢复电流及启动日志",
+          "id": "C02",
+          "rule": "预算不足时不能强开；恢复后已选合规负载可正常启动，来源和实测一致",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "单口超PC预算、两口合计超PC预算但各自可带；均在外接预算内。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T06",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§4.3",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐组合移除外接并查询故障",
+          "evidence": "两输入电流、双轨波形和原因码时间线",
+          "expected": "输出保持或进入关闭，无超额转供PC；明确报告外接丢失导致预算不足，控制器仍可查",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "不足时重发总开，随后恢复外接并明确总开",
+          "evidence": "重试回执、恢复电流及启动日志",
+          "expected": "预算不足时不能强开；恢复后已选合规负载可正常启动，来源和实测一致",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 输出保持或进入关闭，无超额转供PC；明确报告外接丢失导致预算不足，控制器仍可查\nC02 预算不足时不能强开；恢复后已选合规负载可正常启动，来源和实测一致",
+    "preconditions": "由外接稳定带动超PC预算负载，HOST在线，记录输入和双口基线。\n执行条件：需两源预算、瞬态取电包络及掉电判据；目标：现板无适配器检测和自动切换，预算告警待证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R04, R05, T06, §4.3, §7.1",
+    "steps": "S01 逐组合移除外接并查询故障\nS02 不足时重发总开，随后恢复外接并明确总开",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "外接中断且PC预算不足时关断与告警"
+  }
+}

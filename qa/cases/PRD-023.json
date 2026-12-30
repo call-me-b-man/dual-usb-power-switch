@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "72c0484f-31eb-5d6d-b1a5-6797833ae39c",
+  "fields": {
+    "code": "PRD-023",
+    "design": {
+      "cleanup": "电子负载归零并断开。",
+      "criteria": [
+        {
+          "evidence": "负载曲线、双路V/I、触发时标及状态码",
+          "id": "C01",
+          "rule": "正常档可用；触发点、限流值及动作时间落在批准范围，过流可识别，状态与实测一致且无误上电",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "复位记录、恢复波形及状态快照",
+          "id": "C02",
+          "rule": "故障解除可辨，目标口可恢复有效供电，未启用口不误开",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "A/B分别施加限流点下、边界、上方安全档；记录电流、时间及另口状态。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T06",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "从正常档升载跨越限流边界并查询",
+          "evidence": "负载曲线、双路V/I、触发时标及状态码",
+          "expected": "正常档可用；触发点、限流值及动作时间落在批准范围，过流可识别，状态与实测一致且无误上电",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "撤销过载，按批准方式复位并重带正常负载",
+          "evidence": "复位记录、恢复波形及状态快照",
+          "expected": "故障解除可辨，目标口可恢复有效供电，未启用口不误开",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 正常档可用；触发点、限流值及动作时间落在批准范围，过流可识别，状态与实测一致且无误上电\nC02 故障解除可辨，目标口可恢复有效供电，未启用口不误开",
+    "preconditions": "两源分别供电，电子负载接被测口，另一口设已知状态，同步测流测压。\n执行条件：需签核限流点、误差、动作时间、安全上限和复位策略；目标：现板过流反馈与保护能力待证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R04, R05, T06, §7.1",
+    "steps": "S01 从正常档升载跨越限流边界并查询\nS02 撤销过载，按批准方式复位并重带正常负载",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "过载限流、过流识别与解除"
+  }
+}

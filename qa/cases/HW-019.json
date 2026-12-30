@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "case_id": "422dabf3-6b38-5b02-b7c1-231dc299e346",
+  "fields": {
+    "code": "HW-019",
+    "design": {
+      "cleanup": "激励高阻，双关撤源",
+      "criteria": [
+        {
+          "evidence": "脚位电压表及接线照",
+          "id": "C01",
+          "rule": "两器件脚1为MCU域、6为DE域，U2 DIR接地、U3 DIR接DE，分别满足低/高门限，H1-1跟随MCU域",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "两速率输入输出模拟波形",
+          "id": "C02",
+          "rule": "PA3与H1-3各自同相逐沿对应，无丢沿；接收低≤VIL上限、高≥VIH下限，延迟与边沿在批准窗",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；H1-2设备TX→U2→PA3，3设备RX←U3←PA2；115200及460800波特等效交替边沿"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "H1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C18",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C19",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "测U2/U3脚1、6、5及H1-1，核对方向",
+          "evidence": "脚位电压表及接线照",
+          "expected": "两器件脚1为MCU域、6为DE域，U2 DIR接地、U3 DIR接DE，分别满足低/高门限，H1-1跟随MCU域",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "分别仅从H1-2与PA2源端发交替电平，对侧高阻采集",
+          "evidence": "两速率输入输出模拟波形",
+          "expected": "PA3与H1-3各自同相逐沿对应，无丢沿；接收低≤VIL上限、高≥VIH下限，延迟与边沿在批准窗",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 两器件脚1为MCU域、6为DE域，U2 DIR接地、U3 DIR接DE，分别满足低/高门限，H1-1跟随MCU域\nC02 PA3与H1-3各自同相逐沿对应，无丢沿；接收低≤VIL上限、高≥VIH下限，延迟与边沿在批准窗",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；USB1供电且A开，确认两域均3.3V；H1-1不供入，4共地\n执行条件：需已核实转换器DIR真值表、接收端电平窗与时序、限流激励及可控PA2；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / H1, U1, U2, U3, U4, C18, C19",
+    "steps": "S01 测U2/U3脚1、6、5及H1-1，核对方向\nS02 分别仅从H1-2与PA2源端发交替电平，对侧高阻采集",
+    "suite": "首板电气 · CH32_52770",
+    "title": "H1针序、UART转换方向与电平"
+  }
+}

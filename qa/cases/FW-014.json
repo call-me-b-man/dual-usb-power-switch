@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case_id": "cadcf727-cb3a-5b6c-8ea9-398fdb5bcd26",
+  "fields": {
+    "code": "FW-014",
+    "design": {
+      "cleanup": "按恢复流程重装 A，复查电源开关，解除断电工装",
+      "criteria": [
+        {
+          "evidence": "注入触发时点、Flash 回读、提交字和复电枚举；未命中注入点须阻塞重采",
+          "id": "C01",
+          "rule": "镜像无效时只能进入同 UID 的 4006，绝不运行残缺应用；提交已完整且校验正确时可回 4005；驻留区摘要不变",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "每次重传进度、应用摘要和状态记录",
+          "id": "C02",
+          "rule": "每个命中样本均能从偏移 0 开始重传；CRC 和镜像内容相符，4005 正常，默认输出关闭",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "在确认旧提交标记失效后，分别在擦除中、首包后、中间包、最后数据后、提交标记未写完整时切断 USB1；另测 FINISH 后掉电"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "UPDATE §首次安装",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "UPDATE §布局",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐场景断电并记录电源波形、实际提交状态；复电检查目标模式",
+          "evidence": "注入触发时点、Flash 回读、提交字和复电枚举；未命中注入点须阻塞重采",
+          "expected": "镜像无效时只能进入同 UID 的 4006，绝不运行残缺应用；提交已完整且校验正确时可回 4005；驻留区摘要不变",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "从每个无效镜像状态重新执行完整 flash，冷启动并检查双接口",
+          "evidence": "每次重传进度、应用摘要和状态记录",
+          "expected": "每个命中样本均能从偏移 0 开始重传；CRC 和镜像内容相符，4005 正常，默认输出关闭",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 镜像无效时只能进入同 UID 的 4006，绝不运行残缺应用；提交已完整且校验正确时可回 4005；驻留区摘要不变\nC02 每个命中样本均能从偏移 0 开始重传；CRC 和镜像内容相符，4005 正常，默认输出关闭",
+    "preconditions": "已授权故障注入；确保无外部倒供；每个样本先恢复完整 A，记录驻留区摘要，禁用写保护变更\n执行条件：专用可擦写板、限流断电夹具、断点定位、独立回读及 J2 恢复手段\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / UPDATE §首次安装, UPDATE §布局",
+    "steps": "S01 逐场景断电并记录电源波形、实际提交状态；复电检查目标模式\nS02 从每个无效镜像状态重新执行完整 flash，冷启动并检查双接口",
+    "suite": "实机联调 · ai_v1",
+    "title": "升级中断、电源恢复及重传"
+  }
+}

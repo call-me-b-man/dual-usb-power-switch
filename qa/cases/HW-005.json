@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "case_id": "8da0e110-3435-5b56-8fc1-accb8dfceab6",
+  "fields": {
+    "code": "HW-005",
+    "design": {
+      "cleanup": "卸载，关闭两源并放电",
+      "criteria": [
+        {
+          "evidence": "节点照片及通断表",
+          "id": "C01",
+          "rule": "D6、D4各跨对应保险前端与地；F1后接U5和Q1，F2后接Q3，无旁路",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "分支电流、温度与差分压降原件",
+          "id": "C02",
+          "rule": "各保险压降≤对应温度电流下批准值，TVS漏电≤对应工作电压限值；无法分离支路则阻塞",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；USB1-1→F1→USB_VBUS；USB2→EXT_5V_IN→F2→Q3源"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "USB2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "F1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "F2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D6",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U5",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q3",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "核查D6、D4及保险前后端",
+          "evidence": "节点照片及通断表",
+          "expected": "D6、D4各跨对应保险前端与地；F1后接U5和Q1，F2后接Q3，无旁路",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "逐路在批准工作点测前后电压、电流及保护支路漏电",
+          "evidence": "分支电流、温度与差分压降原件",
+          "expected": "各保险压降≤对应温度电流下批准值，TVS漏电≤对应工作电压限值；无法分离支路则阻塞",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 D6、D4各跨对应保险前端与地；F1后接U5和Q1，F2后接Q3，无旁路\nC02 各保险压降≤对应温度电流下批准值，TVS漏电≤对应工作电压限值；无法分离支路则阻塞",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；断电核网后用独立限流源和批准测试负载，禁硬短\n执行条件：需确认F1/D6重叠标注的实装料号、测试电流、压降及漏电限值；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / USB1, USB2, F1, F2, D6, D4, U5, Q1, Q3",
+    "steps": "S01 核查D6、D4及保险前后端\nS02 逐路在批准工作点测前后电压、电流及保护支路漏电",
+    "suite": "首板电气 · CH32_52770",
+    "title": "两路保险及TVS位置与正常压降"
+  }
+}

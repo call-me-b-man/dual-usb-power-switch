@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "case_id": "6ce4709d-f22b-582f-ba88-80abfd1548e0",
+  "fields": {
+    "code": "FW-012",
+    "design": {
+      "cleanup": "退出升级，断电复位后确认原应用及 00",
+      "criteria": [
+        {
+          "evidence": "逐帧结果、RESET 时点、EN 及枚举记录",
+          "id": "C01",
+          "rule": "无效帧状态 01；未完成确认的请求不切换、不关输出，恢复 CAFE:4005 可查询",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "ACK、EN、固件打点、UID 时间线及应用区前后摘要；时钟与测量容差未核定不判时长",
+          "id": "C02",
+          "rule": "匹配 ACK 前不关断；随后 EN 均低、USB 断开，固件延时目标 60 ms（内部时基，非主机枚举上限）；仅出现同 UID 的 CAFE:4006；再上电 4005 且原应用未改",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "7F + ISP!；逐字节破坏确认字、非零尾、短包、ACK 前 RESET；成功路径仅 enter，不发 BEGIN"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "UPDATE §协议",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "USB §2",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "在应用态发无效帧；合法帧在应答完成前总线复位并恢复查询",
+          "evidence": "逐帧结果、RESET 时点、EN 及枚举记录",
+          "expected": "无效帧状态 01；未完成确认的请求不切换、不关输出，恢复 CAFE:4005 可查询",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "重新发有效命令，等待 ACK 和重枚举；未写入即重新上电",
+          "evidence": "ACK、EN、固件打点、UID 时间线及应用区前后摘要；时钟与测量容差未核定不判时长",
+          "expected": "匹配 ACK 前不关断；随后 EN 均低、USB 断开，固件延时目标 60 ms（内部时基，非主机枚举上限）；仅出现同 UID 的 CAFE:4006；再上电 4005 且原应用未改",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 无效帧状态 01；未完成确认的请求不切换、不关输出，恢复 CAFE:4005 可查询\nC02 匹配 ACK 前不关断；随后 EN 均低、USB 断开，固件延时目标 60 ms（内部时基，非主机枚举上限）；仅出现同 UID 的 CAFE:4006；再上电 4005 且原应用未改",
+    "preconditions": "已装 factory.bin，空载状态 03，记录 UID、应用摘要，允许受控复位\n执行条件：同步 USB 抓包、EN 探头、可暂停 IN 的发生器\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / UPDATE §协议, USB §2",
+    "steps": "S01 在应用态发无效帧；合法帧在应答完成前总线复位并恢复查询\nS02 重新发有效命令，等待 ACK 和重枚举；未写入即重新上电",
+    "suite": "实机联调 · ai_v1",
+    "title": "软件进入驻留升级模式、误触发隔离与无写退出"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "2e03d558-1e6f-5df7-b029-ba55e3380013",
+  "fields": {
+    "code": "PRD-014",
+    "design": {
+      "cleanup": "接回HOST，总关后断外接。",
+      "criteria": [
+        {
+          "evidence": "冷启动双轨波形、HOST电压和设备清单",
+          "id": "C01",
+          "rule": "默认两口均不自动上电，无法通过PC远控",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "HOST电压、枚举、命令结果及输出轨迹",
+          "id": "C02",
+          "rule": "确认失电时远控不可用；恢复PC后可重新选机、查询并明确控电；记录热失电输出行为，不套用未定义保持策略",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "仅侧接5V冷启动；HOST拔出、PC关机且VBUS消失、上游停止供电。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R03",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T06",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "无HOST时接入适配器，观察两口及控制入口",
+          "evidence": "冷启动双轨波形、HOST电压和设备清单",
+          "expected": "默认两口均不自动上电，无法通过PC远控",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "接回PC验证可控，逐项切断HOST供电后再恢复连接",
+          "evidence": "HOST电压、枚举、命令结果及输出轨迹",
+          "expected": "确认失电时远控不可用；恢复PC后可重新选机、查询并明确控电；记录热失电输出行为，不套用未定义保持策略",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 默认两口均不自动上电，无法通过PC远控\nC02 确认失电时远控不可用；恢复PC后可重新选机、查询并明确控电；记录热失电输出行为，不套用未定义保持策略",
+    "preconditions": "两输入断开，确认输出已放电；接双路监测及安全负载。\n执行条件：需能独立断HOST VBUS并确认PC不再供电；目标：现板U5取自USB1，外接独供时输出默认态需实测。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R03, R04, T02, T06, §7.1",
+    "steps": "S01 无HOST时接入适配器，观察两口及控制入口\nS02 接回PC验证可控，逐项切断HOST供电后再恢复连接",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "仅适配器冷启动与PC失电后的控制边界"
+  }
+}

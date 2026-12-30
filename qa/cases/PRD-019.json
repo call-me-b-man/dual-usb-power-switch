@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "af6d0b24-dfa3-5bb3-b1d5-970fa09b0676",
+  "fields": {
+    "code": "PRD-019",
+    "design": {
+      "cleanup": "先断外接，恢复PC供电和夹具。",
+      "criteria": [
+        {
+          "evidence": "原理图与实板路径核对、带符号PC电流和电压波形",
+          "id": "C01",
+          "rule": "输入无直接并联，所有工况均无按批准判法可确认的反向供电",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "标明断供点的上游V/I原始数据和误差表",
+          "id": "C02",
+          "rule": "失电及恢复过程中无向PC反灌；仅凭净电压或分辨率不足不能判通过",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "HOST供电/断供但保留测量连接；空载、预算内实载；总开/关及插拔瞬态。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§4.3",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§8.2",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "核查两输入隔离路径，HOST在线时切换负载、总控及外接",
+          "evidence": "原理图与实板路径核对、带符号PC电流和电压波形",
+          "expected": "输入无直接并联，所有工况均无按批准判法可确认的反向供电",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "保持外接，切断再恢复PC源，监测上游",
+          "evidence": "标明断供点的上游V/I原始数据和误差表",
+          "expected": "失电及恢复过程中无向PC反灌；仅凭净电压或分辨率不足不能判通过",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 输入无直接并联，所有工况均无按批准判法可确认的反向供电\nC02 失电及恢复过程中无向PC反灌；仅凭净电压或分辨率不足不能判通过",
+    "preconditions": "定义PC流向样机为正，校零并记录测量不确定度；外接有效5V。\n执行条件：需双向测流、防护夹具及批准的反灌判法、瞬态范围和仪器分辨率；目标：现板输入隔离未验证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R04, T05, §4.3, §7.1, §8.2",
+    "steps": "S01 核查两输入隔离路径，HOST在线时切换负载、总控及外接\nS02 保持外接，切断再恢复PC源，监测上游",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "外接在场时防止向PC上游反灌"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "9919d23f-d9d9-5418-9e2c-7c01ecded426",
+  "fields": {
+    "code": "FW-003",
+    "design": {
+      "cleanup": "停止流量，恢复 115200 8N1，关负载，释放夹具",
+      "criteria": [
+        {
+          "evidence": "SET_LINE_CODING、查询帧、PA2/PA3 波形",
+          "id": "C01",
+          "rule": "偏移 20=0，8..11 等于所设速率；逻辑分析仪按目标 8N1 逐帧无解码错误",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "双方二进制文件、逐字节差异和前后错误计数",
+          "id": "C02",
+          "rule": "每档每向 1024 B，丢字节、错位、重复和额外日志均为 0；错误计数增量 0",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "8N1，1200/9600/115200/230400/460800 bit/s；每向 00..FF 正序和反序各 4 组，分块不超过 32B，逐块确认"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB §1",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "PA2",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "PA3",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "U2",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "U3",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐档设置 CDC Line Coding，等状态稳定并核对 UART 波形",
+          "evidence": "SET_LINE_CODING、查询帧、PA2/PA3 波形",
+          "expected": "偏移 20=0，8..11 等于所设速率；逻辑分析仪按目标 8N1 逐帧无解码错误",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "逐档 PC→对端发送正序，对端→PC 发送反序，校对原始文件",
+          "evidence": "双方二进制文件、逐字节差异和前后错误计数",
+          "expected": "每档每向 1024 B，丢字节、错位、重复和额外日志均为 0；错误计数增量 0",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 偏移 20=0，8..11 等于所设速率；逻辑分析仪按目标 8N1 逐帧无解码错误\nC02 每档每向 1024 B，丢字节、错位、重复和额外日志均为 0；错误计数增量 0",
+    "preconditions": "按图确认方向和电平；只开有输入的一路；对端关闭回显及流控；主机及时读取\n执行条件：逻辑分析仪、可编程串口对端及有效设备侧电源\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / USB §1, PA2, PA3, U2, U3",
+    "steps": "S01 逐档设置 CDC Line Coding，等状态稳定并核对 UART 波形\nS02 逐档 PC→对端发送正序，对端→PC 发送反序，校对原始文件",
+    "suite": "实机联调 · ai_v1",
+    "title": "USART2 双向字节透传与标准波特率"
+  }
+}

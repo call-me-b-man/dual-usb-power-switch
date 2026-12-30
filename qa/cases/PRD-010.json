@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "case_id": "3541b687-2f45-5983-aac9-35ccd9196c6b",
+  "fields": {
+    "code": "PRD-010",
+    "design": {
+      "cleanup": "停负载，恢复总控及分口初态。",
+      "criteria": [
+        {
+          "evidence": "共用路径图、三轨波形、USB事件和查询结果",
+          "id": "C01",
+          "rule": "10/10次共用5V被物理切断且A/B均无有效VBUS；控制器始终在线可查，来源与PC直供一致",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "逐轮命令回执、连续波形及控制日志",
+          "id": "C02",
+          "rule": "每次单开均返回总电源关闭，两口始终不上电；10次总开均恢复双口有效供电，控制链路无中断",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "10次总关→查询→尝试单开→总开；逐次记录电压、控制器身份与掉电时间。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R03",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§4.2",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§8.2",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "每轮总关并持续查询，检查共用电源和两口",
+          "evidence": "共用路径图、三轨波形、USB事件和查询结果",
+          "expected": "10/10次共用5V被物理切断且A/B均无有效VBUS；控制器始终在线可查，来源与PC直供一致",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "关断期间尝试分别开A/B，再明确总开",
+          "evidence": "逐轮命令回执、连续波形及控制日志",
+          "expected": "每次单开均返回总电源关闭，两口始终不上电；10次总开均恢复双口有效供电，控制链路无中断",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 10/10次共用5V被物理切断且A/B均无有效VBUS；控制器始终在线可查，来源与PC直供一致\nC02 每次单开均返回总电源关闭，两口始终不上电；10次总开均恢复双口有效供电，控制链路无中断",
+    "preconditions": "仅HOST供电，双路开且总负载在PC预算内；同步捕获共用输出域、A/B和PC控制事件。\n执行条件：需PC预算、共用开关后测点、双路电压界限及关断观察窗；目标：现板仅说明两独立开关，未证实物理总开关，缺电压采样。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R03, R05, T02, §4.2, §7.1, §8.2",
+    "steps": "S01 每轮总关并持续查询，检查共用电源和两口\nS02 关断期间尝试分别开A/B，再明确总开",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "PC直供物理总关与总开10次"
+  }
+}

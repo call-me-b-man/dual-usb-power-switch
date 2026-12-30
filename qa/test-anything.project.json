@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "project_id": "888b1959-ea2b-4882-8889-49ab20e66225",
+  "name": "CH32 USB ELF",
+  "requires_framework": "0.2",
+  "asset_roots": {
+    "cases": "cases",
+    "scripts": "scripts",
+    "preconditions": "preconditions",
+    "capabilities": "capabilities"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "37406278-d12d-50fa-8307-e5fd3859a41f",
+  "fields": {
+    "code": "PRD-020",
+    "design": {
+      "cleanup": "撤负载，断侧源并拆下模拟器。",
+      "criteria": [
+        {
+          "evidence": "侧口带符号电流、电压及总控时标",
+          "id": "C01",
+          "rule": "侧口不作为电源输出，无按批准判法可确认的反向供电",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "双输入瞬态、稳态数据与误差分析",
+          "id": "C02",
+          "rule": "外接有效时承担负载，切换和失电期间无向适配器倒送；误差跨判界则阻塞",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "侧源有效5V、失电仍连接、恢复；双口开及总关，含切换沿。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T06",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§8.2",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "侧源失电连接时由PC带载并切换总控",
+          "evidence": "侧口带符号电流、电压及总控时标",
+          "expected": "侧口不作为电源输出，无按批准判法可确认的反向供电",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "恢复侧源再撤源，同步测两输入",
+          "evidence": "双输入瞬态、稳态数据与误差分析",
+          "expected": "外接有效时承担负载，切换和失电期间无向适配器倒送；误差跨判界则阻塞",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 侧口不作为电源输出，无按批准判法可确认的反向供电\nC02 外接有效时承担负载，切换和失电期间无向适配器倒送；误差跨判界则阻塞",
+    "preconditions": "PC持续供电，设侧源至样机为电流正向；负载在PC预算内。\n执行条件：需能保留连接并撤源的受保护适配器模拟器、反向电流判法与误差范围；目标：现板侧口反向隔离待证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R04, T05, T06, §7.1, §8.2",
+    "steps": "S01 侧源失电连接时由PC带载并切换总控\nS02 恢复侧源再撤源，同步测两输入",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "PC供电时防止向侧面适配器反灌"
+  }
+}

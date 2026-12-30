@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "project_id": "888b1959-ea2b-4882-8889-49ab20e66225",
+  "bindings": {
+    "FW-001": {
+      "case_id": "343226ef-4f5a-5bd3-a599-12576c49482d",
+      "revision": 1,
+      "capability": {
+        "id": "ai-hid-status",
+        "kind": "evaluation",
+        "manifest_sha256": "309ea5a9a5cb16dbd6c96b7eb839cfccf20a05e2316125b9166ccfbece695f98",
+        "version": "1.0.0"
+      },
+      "cleanup": null,
+      "resource": null,
+      "retries": 0,
+      "script": {
+        "entry": "capabilities/ai-hid-status/1.0.0/FW001.exe",
+        "id": "ai-hid-status",
+        "sha256": "5c9d6bec78eb4d85af226465d99a3a279680ba77cfaff6ddfabce843e9811da2",
+        "version": "1.0.0"
+      },
+      "setup": null,
+      "test": {
+        "args": [],
+        "program": "ai-hid-status"
+      },
+      "timeout_ms": 30000,
+      "verdict": "json"
+    },
+    "USB-001": {
+      "case_id": "65dcba7e-b8e7-4719-9752-59ec02a57f0d",
+      "revision": 4,
+      "capability": {
+        "id": "usb-elf",
+        "kind": "evaluation",
+        "manifest_sha256": "542b9bd9dbd925905ae2241b55d332137edb12bce03c3084b30be2f7ef6fd557",
+        "version": "1.0.0"
+      },
+      "cleanup": null,
+      "resource": null,
+      "retries": 0,
+      "script": {
+        "entry": "capabilities/usb-elf/1.0.0/usbcheck",
+        "id": "usb-elf",
+        "sha256": "33bec9ed122b1657abebe15fae5558145f716dd3ee486ab7a2a25dc09a4b5663",
+        "version": "1.0.0"
+      },
+      "setup": null,
+      "test": {
+        "args": [],
+        "program": "usbwsl"
+      },
+      "timeout_ms": 30000,
+      "verdict": "json"
+    },
+    "USB-002": {
+      "case_id": "433b5db8-e504-4128-a66f-83a492e43f61",
+      "revision": 8,
+      "capability": {
+        "id": "usb-sim-check",
+        "kind": "evaluation",
+        "manifest_sha256": "95526c615180a3806b2af90ba93a338d80d5ab11cb31ec0215a21e7870990ff9",
+        "version": "1.1.1"
+      },
+      "cleanup": null,
+      "resource": null,
+      "retries": 0,
+      "script": {
+        "entry": "capabilities/usb-sim-check/1.1.1/simcheck",
+        "id": "usb-sim-check",
+        "sha256": "70d3adb9cec2d001058ed540cf013fb12e8b6aed101618279a2545e8dd8d9558",
+        "version": "1.1.1"
+      },
+      "setup": null,
+      "test": {
+        "args": [
+          "basic",
+          "074665c823214b82499fec807182abe39c3fd4b5d7ae52c6c6a6225e49e0c453"
+        ],
+        "program": "simv111"
+      },
+      "timeout_ms": 30000,
+      "verdict": "json"
+    },
+    "USB-003": {
+      "case_id": "5725af36-4a22-4f83-ac7f-1e746b9923fa",
+      "revision": 7,
+      "capability": {
+        "id": "usb-sim-check",
+        "kind": "evaluation",
+        "manifest_sha256": "95526c615180a3806b2af90ba93a338d80d5ab11cb31ec0215a21e7870990ff9",
+        "version": "1.1.1"
+      },
+      "cleanup": null,
+      "resource": null,
+      "retries": 0,
+      "script": {
+        "entry": "capabilities/usb-sim-check/1.1.1/simcheck",
+        "id": "usb-sim-check",
+        "sha256": "70d3adb9cec2d001058ed540cf013fb12e8b6aed101618279a2545e8dd8d9558",
+        "version": "1.1.1"
+      },
+      "setup": null,
+      "test": {
+        "args": [
+          "isp",
+          "074665c823214b82499fec807182abe39c3fd4b5d7ae52c6c6a6225e49e0c453"
+        ],
+        "program": "simv111"
+      },
+      "timeout_ms": 30000,
+      "verdict": "json"
+    },
+    "USB-004": {
+      "case_id": "dffc2281-f5ab-4884-98ba-48292070e258",
+      "revision": 4,
+      "capability": {
+        "id": "usb-sim-check",
+        "kind": "evaluation",
+        "manifest_sha256": "95526c615180a3806b2af90ba93a338d80d5ab11cb31ec0215a21e7870990ff9",
+        "version": "1.1.1"
+      },
+      "cleanup": null,
+      "resource": null,
+      "retries": 0,
+      "script": {
+        "entry": "capabilities/usb-sim-check/1.1.1/simcheck",
+        "id": "usb-sim-check",
+        "sha256": "70d3adb9cec2d001058ed540cf013fb12e8b6aed101618279a2545e8dd8d9558",
+        "version": "1.1.1"
+      },
+      "setup": null,
+      "test": {
+        "args": [
+          "update",
+          "28c6b0ee7579c221e4043831937f7615a8510171f4f9f16c8023066d57b8ff00"
+        ],
+        "program": "simv111"
+      },
+      "timeout_ms": 30000,
+      "verdict": "json"
+    }
+  }
+}

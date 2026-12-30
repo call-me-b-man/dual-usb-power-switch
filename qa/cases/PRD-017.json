@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "case_id": "583298da-a41b-5b5a-9420-8faac1df45d1",
+  "fields": {
+    "code": "PRD-017",
+    "design": {
+      "cleanup": "关B并移除负载和分析仪。",
+      "criteria": [
+        {
+          "evidence": "两口CC轨迹、带方向电流及电压",
+          "id": "C01",
+          "rule": "前C按批准供电端规则向负载提供有效5V，侧C为受电端，方向不混淆",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "B命令与三路同步记录",
+          "id": "C02",
+          "rule": "B独立掉电、恢复，侧输入和A持续有效，无角色互换",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "前B接C受电设备，两种插向，预算内5V；不要求B数据或PD升压。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R01",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T08",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§2",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "分别接入前C并开B，检查两C角色",
+          "evidence": "两口CC轨迹、带方向电流及电压",
+          "expected": "前C按批准供电端规则向负载提供有效5V，侧C为受电端，方向不混淆",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "关闭再开启B并监测侧C与A",
+          "evidence": "B命令与三路同步记录",
+          "expected": "B独立掉电、恢复，侧输入和A持续有效，无角色互换",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 前C按批准供电端规则向负载提供有效5V，侧C为受电端，方向不混淆\nC02 B独立掉电、恢复，侧输入和A持续有效，无角色互换",
+    "preconditions": "仅A+C版，侧C接有效5V源，HOST在线，A接正常负载。\n执行条件：需批准的S1供电端条款、CC分析仪及合规受电负载；目标：现板前C供电端实现待证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R01, R02, R04, T05, T08, §2, §7.1",
+    "steps": "S01 分别接入前C并开B，检查两C角色\nS02 关闭再开启B并监测侧C与A",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "A+C版前C输出供电角色与侧C输入隔离"
+  }
+}

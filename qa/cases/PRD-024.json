@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "54c72b93-17ba-51fc-9fbc-f9c355d84282",
+  "fields": {
+    "code": "PRD-024",
+    "design": {
+      "cleanup": "断电确认后拆除短路夹具，隔离异常样件。",
+      "criteria": [
+        {
+          "evidence": "夹具参数、瞬态V/I、事件及状态码",
+          "id": "C01",
+          "rule": "实测峰值及保护响应符合签核包络，故障结果可识别，禁用口无有效VBUS，上游不超预算",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "解除前后状态、双路波形和负载结果",
+          "id": "C02",
+          "rule": "可重新查询和独立开关两口，正常负载恢复，故障状态按策略解除",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "两源分别覆盖A/B；带电施加短路、预置短路再请求开；另口禁用。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T06",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "按批准工况施加短路并读取保护状态",
+          "evidence": "夹具参数、瞬态V/I、事件及状态码",
+          "expected": "实测峰值及保护响应符合签核包络，故障结果可识别，禁用口无有效VBUS，上游不超预算",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "清除短路，按规定复位并换正常负载",
+          "evidence": "解除前后状态、双路波形和负载结果",
+          "expected": "可重新查询和独立开关两口，正常负载恢复，故障状态按策略解除",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 实测峰值及保护响应符合签核包络，故障结果可识别，禁用口无有效VBUS，上游不超预算\nC02 可重新查询和独立开关两口，正常负载恢复，故障状态按策略解除",
+    "preconditions": "经安全评审的首板工装，监测PC和外接输入、A/B及控制链路。\n执行条件：需受保护短路夹具，确认阻抗、持续时间、峰值、切断/限流包络和恢复规则；目标：现板短路保护及报告待证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R04, R05, T06, §7.1",
+    "steps": "S01 按批准工况施加短路并读取保护状态\nS02 清除短路，按规定复位并换正常负载",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "输出短路保护与故障后复用"
+  }
+}

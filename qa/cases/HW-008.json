@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "case_id": "47289844-a803-5270-9f16-bc59664b8ad8",
+  "fields": {
+    "code": "HW-008",
+    "design": {
+      "cleanup": "EN清零后先卸载再撤源",
+      "criteria": [
+        {
+          "evidence": "两行电压矩阵",
+          "id": "C01",
+          "rule": "仅01时Q3源有5V，两组MCU、两输出和DE均在断电窗；不强驱未供电MCU",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "逐格EN、轨压、源电流及回零数据",
+          "id": "C02",
+          "rule": "MCU稳定3.3V；CH1=USB1有电且A高，CH2=USB2有电且B高，DE=任一输出有电；每格按对应电压窗判定",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；源00、01各自然态；10、11各遍历EN 00→10→11→01→00；有源标称5V。源按 (USB1,USB2)，EN 按 (A,B) 写成两位状态对，非 HID 数值掩码。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "USB2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U5",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "H3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U4",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "先测无源和仅USB2，记录Q3源、MCU、CH1/2和DE轨",
+          "evidence": "两行电压矩阵",
+          "expected": "仅01时Q3源有5V，两组MCU、两输出和DE均在断电窗；不强驱未供电MCU",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "USB1单源及双源依次遍历使能组合，测实际EN和各轨",
+          "evidence": "逐格EN、轨压、源电流及回零数据",
+          "expected": "MCU稳定3.3V；CH1=USB1有电且A高，CH2=USB2有电且B高，DE=任一输出有电；每格按对应电压窗判定",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 仅01时Q3源有5V，两组MCU、两输出和DE均在断电窗；不强驱未供电MCU\nC02 MCU稳定3.3V；CH1=USB1有电且A高，CH2=USB2有电且B高，DE=任一输出有电；每格按对应电压窗判定",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；无外部供电脚接入，先空载，按USB1/USB2和EN_A/B顺序编码\n执行条件：需两源独立限流、批准输入/导通/关断电压窗与稳定时间、可独立置EN的实板；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / USB1, USB2, U5, Q1, Q3, H3, U4",
+    "steps": "S01 先测无源和仅USB2，记录Q3源、MCU、CH1/2和DE轨\nS02 USB1单源及双源依次遍历使能组合，测实际EN和各轨",
+    "suite": "首板电气 · CH32_52770",
+    "title": "双源与开关全组合供电矩阵"
+  }
+}

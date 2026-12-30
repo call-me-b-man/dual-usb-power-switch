@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "548e7a88-d659-5aca-be8d-0d98ee6a7d1a",
+  "fields": {
+    "code": "PRD-009",
+    "design": {
+      "cleanup": "撤负载，恢复原请求。",
+      "criteria": [
+        {
+          "evidence": "双路波形、分口命令与查询快照",
+          "id": "C01",
+          "rule": "各组合目标口依序达到关、开电压条件，另口请求和实测均保持原态",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "带游标波形、时长偏差及状态表",
+          "id": "C02",
+          "rule": "每次仅目标口出现一次断开和恢复，实测间隔与实参差在批准容差内，另口无变化",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "目标A/B×另口开/关；duration采用批准最小值、常用值、最大值。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T03",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.2",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "固定另口，依次对目标口执行set_port_power关、开",
+          "evidence": "双路波形、分口命令与查询快照",
+          "expected": "各组合目标口依序达到关、开电压条件，另口请求和实测均保持原态",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "目标口开时按各时长执行cycle_port_power",
+          "evidence": "带游标波形、时长偏差及状态表",
+          "expected": "每次仅目标口出现一次断开和恢复，实测间隔与实参差在批准容差内，另口无变化",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 各组合目标口依序达到关、开电压条件，另口请求和实测均保持原态\nC02 每次仅目标口出现一次断开和恢复，实测间隔与实参差在批准容差内，另口无变化",
+    "preconditions": "稳定ID选机，总开，两口接预算内负载，独立测量双路。\n执行条件：需冻结duration单位、支持边界、计时起止点及容差、VBUS判据；目标：现板分路有效电平仅推断，缺实测回读。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R02, R05, T03, T04, §7.2",
+    "steps": "S01 固定另口，依次对目标口执行set_port_power关、开\nS02 目标口开时按各时长执行cycle_port_power",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "分口独立开关、未选口保持与定时循环"
+  }
+}

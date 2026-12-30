@@ -1,0 +1,10 @@
+.test-anything/
+*.exe
+*.dll
+*.pdb
+*.db*
+*.sqlite*
+*.jsonl
+build/
+sim-*/
+/capabilities/*/

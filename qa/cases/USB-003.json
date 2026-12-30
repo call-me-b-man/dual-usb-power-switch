@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "case_id": "5725af36-4a22-4f83-ac7f-1e746b9923fa",
+  "fields": {
+    "code": "USB-003",
+    "design": {
+      "cleanup": "回收仿真进程并保留日志。排除实物跳转、驻留程序内部升级和原厂 ISP。",
+      "criteria": [
+        {
+          "evidence": "stdout short / stderr trace",
+          "id": "short",
+          "rule": "63B 短帧：status 01，原状态，ACK后100ms仍上电且无断开、进入；EP0 SET_REPORT 先预置确认字，再声明64仅发4字节，不发状态ACK、不触发，新SETUP恢复。",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout magic / stderr trace",
+          "id": "magic",
+          "rule": "依次破坏确认字各字节：status 01，原状态，ACK后100ms仍上电且无断开、进入",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout tail / stderr trace",
+          "id": "tail",
+          "rule": "首尾保留字节分别非零：status 01，原状态，ACK后100ms仍上电且无断开、进入",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout full / stderr trace",
+          "id": "full",
+          "rule": "查询1在途+4排队后发送 ISP，仅5查询回复，拒绝计数+1，无副作用",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout prior / stderr trace",
+          "id": "prior",
+          "rule": "ISP 前查询 IN 完成后等100ms，电源仍开，无断开或进入",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout reset / stderr trace",
+          "id": "reset",
+          "rule": "ISP IN 已就绪未ACK时总线复位，100ms后仍未触发，重新配置可查询",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout reply / stderr trace",
+          "id": "reply",
+          "rule": "成功IN完整64B 5A 01 seq 7F 00 + 原状态，未ACK等待100ms无副作用；所有 HID 应答[21]=1",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout off / stderr trace",
+          "id": "off",
+          "rule": "ACK后主循环关映射电源并断开一次，进入时仍关闭",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout delay / stderr trace",
+          "id": "delay",
+          "rule": "断开后0..49ms调用0次，到100ms已调用",
+          "source": "",
+          "step_id": "exercise"
+        },
+        {
+          "evidence": "stdout once / stderr trace",
+          "id": "once",
+          "rule": "100ms和再推进1000ms均仅进入一次，断开一次",
+          "source": "",
+          "step_id": "exercise"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "sim",
+          "value": "firmware/build-sim/usb-sim isp"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "HID-ISP",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "64B A5 01 seq 7F 49 53 50 21 后零。依次注入异常、积压查询、复位、重新配置并成功确认；观察 IN、模拟电源、断开和 ISP 调用时间。 EP0 预置错误魔数和有效确认字，短OUT后发完整查询。",
+          "evidence": "stdout 分项观测，stderr IN 帧及调用时间，进程退出码及 SHA256",
+          "expected": "逐项精确匹配，时间单位ms；无有效证据阻塞。",
+          "id": "exercise",
+          "parameter_ids": [
+            "sim"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 TinyUSB + mock DCD",
+          "versions": "52770 V1.0 / CH32-USB-1.1 SHA256 见运行记录"
+        }
+      ]
+    },
+    "expected": "逐项精确匹配，时间单位ms；无有效证据阻塞。 所有 HID 响应[21]=1。",
+    "preconditions": "Ubuntu-20.04；ai_v1 BOARD_USB_ISP=1；模拟 DCD，映射位0并先上电；可控毫秒时钟；冻结测试器并记录 SHA256。",
+    "priority": "P0",
+    "requirement": "CH32-USB-1.1 / TA-DESIGN 1.1.0 / 52770 V1.0；7F 请求驻留 HID 升级程序，仿真边界为 board_enter_isp() 调用。",
+    "steps": "64B A5 01 seq 7F 49 53 50 21 后零。依次注入异常、积压查询、复位、重新配置并成功确认；观察 IN、模拟电源、断开和 ISP 调用时间。 EP0 预置错误魔数和有效确认字，短OUT后发完整查询。",
+    "suite": "USB host simulation",
+    "title": "驻留 HID 升级请求 7F：确认帧、队列与 ACK 后延迟进入"
+  }
+}

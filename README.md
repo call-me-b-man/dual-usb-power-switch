@@ -20,3 +20,5 @@
 [原理图](hardware/CH32_52770.pdf) · [首次烧录接线](hardware/CH32_52770-first-flash.pdf) · [固件与引脚表](firmware/README.md) · [HID 升级协议](firmware/UPDATE.md) · [Windows 升级工具](tools/ai-updater/README.md)
 
 本版 USB1 提供 CDC 串口与自定义 HID，USB2 只供外部 5 V。PB1 和 PA7 分别控制 PC 侧、外部侧电源，默认关闭。原理图未实现概念方案中的自动选源。首次安装用 `factory.bin`，后续软件升级用 `ai-updater.exe flash application.bin`。首板电气与实际升级链路待验证。
+
+[测试设计与 TA 导入](qa/README.md) · [用例清单与需求映射](qa/CASES.md) · [测试器与校验器](qa/README.md#恢复自动化能力)

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "case_id": "f0243727-78fc-59c2-8dce-ba75a1b5ee02",
+  "fields": {
+    "code": "PRD-018",
+    "design": {
+      "cleanup": "总关，撤重载后移除适配器。",
+      "criteria": [
+        {
+          "evidence": "两源电流变化、来源快照、控制及收发日志",
+          "id": "C01",
+          "rule": "负载电流由PC转由有效外接优先承担，来源与实测一致；原PC仍能控制且收发字节匹配",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "预算计算、两源波形、DUT运行及异常日志",
+          "id": "C02",
+          "rule": "单供不超预算且报告不足；外接后DUT出现新启动标志，在批准窗口内电压、功能持续满足负载标准且无重启",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "轻载在两预算内；重载需求>PC可用输出预算且≤外接预算，包含启动浪涌；侧接5V。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§3",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§4.3",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "轻载从PC单供切到双输入，查询来源并做串口收发",
+          "evidence": "两源电流变化、来源快照、控制及收发日志",
+          "expected": "负载电流由PC转由有效外接优先承担，来源与实测一致；原PC仍能控制且收发字节匹配",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "仅PC时申请重载，再接入适配器并明确开电",
+          "evidence": "预算计算、两源波形、DUT运行及异常日志",
+          "expected": "单供不超预算且报告不足；外接后DUT出现新启动标志，在批准窗口内电压、功能持续满足负载标准且无重启",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 负载电流由PC转由有效外接优先承担，来源与实测一致；原PC仍能控制且收发字节匹配\nC02 单供不超预算且报告不足；外接后DUT出现新启动标志，在批准窗口内电压、功能持续满足负载标准且无重启",
+    "preconditions": "HOST直插，A保留串口数据；两输入及输出同步测流，记录控制器基线。\n执行条件：需两源实测预算、满足严格跨档条件的真实DUT和批准稳定窗口；目标：现板无适配器检测和自动优先切换。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R04, R05, T05, §3, §4.3, §7.1",
+    "steps": "S01 轻载从PC单供切到双输入，查询来源并做串口收发\nS02 仅PC时申请重载，再接入适配器并明确开电",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "外接优先及PC带不动的真实负载启动"
+  }
+}

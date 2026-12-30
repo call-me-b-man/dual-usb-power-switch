@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "case_id": "adde0899-75bd-5863-91a5-6c14beac8d3a",
+  "fields": {
+    "code": "HW-016",
+    "design": {
+      "cleanup": "释放开漏、断电撤夹具",
+      "criteria": [
+        {
+          "evidence": "带采样窗标记的波形",
+          "id": "C01",
+          "rule": "BOOT0在采样窗≤VIL上限，NRST按批准时序释放至≥VIH下限，未重复越阈",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "两轮NRST、EN与输出波形",
+          "id": "C02",
+          "rule": "复位低态与脉宽满足U1要求；两次复位后BOOT0仍低且两输出在规定时间内回关断窗",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；R3=10kΩ下拉BOOT0脚1；R4=10kΩ上拉NRST脚4，C5=100nF"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C5",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q3",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "冷启同步采VDD、NRST与BOOT0",
+          "evidence": "带采样窗标记的波形",
+          "expected": "BOOT0在采样窗≤VIL上限，NRST按批准时序释放至≥VIH下限，未重复越阈",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "双源单路开启后按批准脉宽拉低NRST并释放，换路复测",
+          "evidence": "两轮NRST、EN与输出波形",
+          "expected": "复位低态与脉宽满足U1要求；两次复位后BOOT0仍低且两输出在规定时间内回关断窗",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 BOOT0在采样窗≤VIL上限，NRST按批准时序释放至≥VIH下限，未重复越阈\nC02 复位低态与脉宽满足U1要求；两次复位后BOOT0仍低且两输出在规定时间内回关断窗",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；USB1限流，双路空载，不强拉BOOT0高\n执行条件：需U1采样窗、VIH/VIL、复位脉宽及输出关断时限，开漏复位夹具；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / U1, R3, R4, C5, Q1, Q3",
+    "steps": "S01 冷启同步采VDD、NRST与BOOT0\nS02 双源单路开启后按批准脉宽拉低NRST并释放，换路复测",
+    "suite": "首板电气 · CH32_52770",
+    "title": "BOOT0默认电平与NRST硬复位"
+  }
+}

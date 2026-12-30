@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "case_id": "d6eca2ff-2f43-511c-8120-b8fe509d02f2",
+  "fields": {
+    "code": "FW-009",
+    "design": {
+      "cleanup": "恢复上电默认状态，释放串口和复位夹具",
+      "criteria": [
+        {
+          "evidence": "USB RESET、MCU 电源、EN 轨迹及恢复收发",
+          "id": "C01",
+          "rule": "无 MCU 断电证据；两 EN 不变，重连 UID 相同，命令状态仍 03，UART 与 HID 可通信",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "复位、供电和 EN 波形、主机控制传输与查询记录",
+          "id": "C02",
+          "rule": "每次重新启动均回到 00，两个 EN 不自动打开，UID 不变、波特率恢复默认（主机尚未重设时）",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "总线复位、NRST、USB1 拔插分别执行；每轮重建初态"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB §3",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "NRST",
+          "source": "CH32-USB-1.1"
+        },
+        {
+          "key": "USB1",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "只复位 USB 总线，重新配置并打开双接口",
+          "evidence": "USB RESET、MCU 电源、EN 轨迹及恢复收发",
+          "expected": "无 MCU 断电证据；两 EN 不变，重连 UID 相同，命令状态仍 03，UART 与 HID 可通信",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "分别复位 MCU 和断开再插入 USB1，完成后重新查询",
+          "evidence": "复位、供电和 EN 波形、主机控制传输与查询记录",
+          "expected": "每次重新启动均回到 00，两个 EN 不自动打开，UID 不变、波特率恢复默认（主机尚未重设时）",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 无 MCU 断电证据；两 EN 不变，重连 UID 相同，命令状态仍 03，UART 与 HID 可通信\nC02 每次重新启动均回到 00，两个 EN 不自动打开，UID 不变、波特率恢复默认（主机尚未重设时）",
+    "preconditions": "两路输入有效、轻载、起始状态 03；先记录序列号；总线复位保持 VBUS\n执行条件：USB 复位发生器、受控复位夹具及双路采样\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / USB §3, NRST, USB1",
+    "steps": "S01 只复位 USB 总线，重新配置并打开双接口\nS02 分别复位 MCU 和断开再插入 USB1，完成后重新查询",
+    "suite": "实机联调 · ai_v1",
+    "title": "USB 总线复位、MCU 复位与重新上电"
+  }
+}

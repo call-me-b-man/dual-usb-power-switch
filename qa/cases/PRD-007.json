@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "5e7e53eb-bac6-517c-9fda-08d2db4f8966",
+  "fields": {
+    "code": "PRD-007",
+    "design": {
+      "cleanup": "断旁路，复原标准双线接法。",
+      "criteria": [
+        {
+          "evidence": "线束照片、双轨波形及启动计数",
+          "id": "C01",
+          "rule": "B实测掉电与DUT轨仍有效分别记录；启动计数未变时不得认定重启成功，未形成续电则该激励无效",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "对照波形、启动日志及枚举记录",
+          "id": "C02",
+          "rule": "B及DUT轨均达到掉电条件，复电出现新启动标志，A未重枚举",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "串口VCC、其他USB线、外部电源分别接入；记录DUT启动计数和供电轨。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T03",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T06",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§3",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐项保留旁路并循环B",
+          "evidence": "线束照片、双轨波形及启动计数",
+          "expected": "B实测掉电与DUT轨仍有效分别记录；启动计数未变时不得认定重启成功，未形成续电则该激励无效",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "移除旁路后以相同参数重试",
+          "evidence": "对照波形、启动日志及枚举记录",
+          "expected": "B及DUT轨均达到掉电条件，复电出现新启动标志，A未重枚举",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 B实测掉电与DUT轨仍有效分别记录；启动计数未变时不得认定重启成功，未形成续电则该激励无效\nC02 B及DUT轨均达到掉电条件，复电出现新启动标志，A未重枚举",
+    "preconditions": "双线接法，旁路仅维持DUT，隔离B回灌；A抓日志。\n执行条件：需安全隔离的旁路供电及两轨阈值；目标：现板无电压采样，不能以请求值证明掉电。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P1",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R02, R05, T03, T06, §3",
+    "steps": "S01 逐项保留旁路并循环B\nS02 移除旁路后以相同参数重试",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "双线旁路续电时区分B掉电与DUT未重启"
+  }
+}

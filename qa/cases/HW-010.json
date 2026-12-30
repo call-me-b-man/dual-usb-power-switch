@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "case_id": "632199d1-62fe-5cb1-8da7-6b378bb24bf2",
+  "fields": {
+    "code": "HW-010",
+    "design": {
+      "cleanup": "双关撤源",
+      "criteria": [
+        {
+          "evidence": "两路逐节点波形",
+          "id": "C01",
+          "rule": "目标EN达到高区，NPN导通，PMOS的VGS为负且在批准导通区，输出进5V窗，另路保持关断",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "低态电压表和串扰峰值",
+          "id": "C02",
+          "rule": "目标EN达低区、NPN截止、VGS回到截止区，输出满足关断限；另一通道不越其原状态窗",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；PB1脚14→R14/Q2；PA7脚13→R6/Q4；串阻4.7kΩ、下拉47kΩ"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R14",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R6",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R15",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R7",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q3",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "从双关逐路单独置高，测EN、基极、集电极、VGS及输出",
+          "evidence": "两路逐节点波形",
+          "expected": "目标EN达到高区，NPN导通，PMOS的VGS为负且在批准导通区，输出进5V窗，另路保持关断",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "逐路撤高并测稳态，核查另一通道",
+          "evidence": "低态电压表和串扰峰值",
+          "expected": "目标EN达低区、NPN截止、VGS回到截止区，输出满足关断限；另一通道不越其原状态窗",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 目标EN达到高区，NPN导通，PMOS的VGS为负且在批准导通区，输出进5V窗，另路保持关断\nC02 目标EN达低区、NPN截止、VGS回到截止区，输出满足关断限；另一通道不越其原状态窗",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；双源限流5V，输出空载，差分测栅源，不外驱MCU\n执行条件：需批准GPIO高低电平、晶体管工作区、VGS导通/截止及绝对额定边界；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / U1, R14, R6, R15, R7, Q2, Q4, Q1, Q3",
+    "steps": "S01 从双关逐路单独置高，测EN、基极、集电极、VGS及输出\nS02 逐路撤高并测稳态，核查另一通道",
+    "suite": "首板电气 · CH32_52770",
+    "title": "两路高有效逻辑与基极偏置"
+  }
+}

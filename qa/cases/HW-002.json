@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "3f285c47-7111-55c7-b883-95a7c643d536",
+  "fields": {
+    "code": "HW-002",
+    "design": {
+      "cleanup": "撤表，保留排针防反插标记",
+      "criteria": [
+        {
+          "evidence": "针序照片和逐针Ω表",
+          "id": "C01",
+          "rule": "每针对应路径阻值≤批准导通上限，各组无开路",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "正反向Ω及稳定时间",
+          "id": "C02",
+          "rule": "按含半导体的批准网络阻值表判定，稳定后无低阻短接；不得以蜂鸣瞬态判短",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；H3:1/2=CH1，3/4=CH2；H2、H4各1至4=GND"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "H2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "H3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "H4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q3",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐针测至对应MOS漏极或U1-15地",
+          "evidence": "针序照片和逐针Ω表",
+          "expected": "每针对应路径阻值≤批准导通上限，各组无开路",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "双向测两输出之间、各输出对地及两输入之间",
+          "evidence": "正反向Ω及稳定时间",
+          "expected": "按含半导体的批准网络阻值表判定，稳定后无低阻短接；不得以蜂鸣瞬态判短",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 每针对应路径阻值≤批准导通上限，各组无开路\nC02 按含半导体的批准网络阻值表判定，稳定后无低阻短接；不得以蜂鸣瞬态判短",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；断电放电，拔除全部线束，核对一脚方向\n执行条件：需限能通断仪、批准的导通和绝缘阻值及电容稳定时间；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / H2, H3, H4, Q1, Q3",
+    "steps": "S01 逐针测至对应MOS漏极或U1-15地\nS02 双向测两输出之间、各输出对地及两输入之间",
+    "suite": "首板电气 · CH32_52770",
+    "title": "输出排针、回流与电源间隔离"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "case_id": "40333fdf-e322-55a1-a147-0a0a6ac66ec6",
+  "fields": {
+    "code": "HW-009",
+    "design": {
+      "cleanup": "关两路，撤源及检测网络",
+      "criteria": [
+        {
+          "evidence": "零点校准、带符号电流与端压",
+          "id": "C01",
+          "rule": "两方向反灌幅值与残压均不超过批准上限；仪器分辨率不足则阻塞",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "双口I/V、EN与输出同步轨迹",
+          "id": "C02",
+          "rule": "反向峰值及积分电荷不超限；撤USB1后MCU和两路关断，重接USB1默认双关；撤USB2时CH1保持，恢复按实测EN判定",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；各单源5V、双源双开后分别撤一路；不从H3反向施压"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "USB2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "F1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "F2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D3",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "单源时在缺源端接批准检测网络，测稳态反向电流和端压",
+          "evidence": "零点校准、带符号电流与端压",
+          "expected": "两方向反灌幅值与残压均不超过批准上限；仪器分辨率不足则阻塞",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "双开后分轮断开USB2或USB1，捕获撤源并重接过程",
+          "evidence": "双口I/V、EN与输出同步轨迹",
+          "expected": "反向峰值及积分电荷不超限；撤USB1后MCU和两路关断，重接USB1默认双关；撤USB2时CH1保持，恢复按实测EN判定",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 两方向反灌幅值与残压均不超过批准上限；仪器分辨率不足则阻塞\nC02 反向峰值及积分电荷不超限；撤USB1后MCU和两路关断，重接USB1默认双关；撤USB2时CH1保持，恢复按实测EN判定",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；用源模拟器替代PC，断开外部UART与调试供电，正向定义为流入板\n执行条件：需防反灌源、双向电流计、批准反向电流/电荷及失电端电压限值、测量负载和不确定度；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / USB1, USB2, F1, F2, Q1, Q3, D1, D3",
+    "steps": "S01 单源时在缺源端接批准检测网络，测稳态反向电流和端压\nS02 双开后分轮断开USB2或USB1，捕获撤源并重接过程",
+    "suite": "首板电气 · CH32_52770",
+    "title": "输入反灌及失源恢复"
+  }
+}

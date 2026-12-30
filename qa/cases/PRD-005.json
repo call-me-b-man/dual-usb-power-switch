@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "0fd80ea8-dced-535a-b5b8-5d3c9df8baba",
+  "fields": {
+    "code": "PRD-005",
+    "design": {
+      "cleanup": "关闭连接，恢复A初态。",
+      "criteria": [
+        {
+          "evidence": "电压时序、命令、断连及重枚举事件",
+          "id": "C01",
+          "rule": "实测满足掉电条件后恢复5V有效区间，系统重新识别原外设，非仅控制器在线",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "前后标识映射、收发记录及差异表",
+          "id": "C02",
+          "rule": "所有组合均能重新连接，两个方向收到的字节分别与基准样本一致",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "同T01至少3款含转串口线×选定Windows/Linux；记录duration实参、供电轨和枚举时间。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R01",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T01",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§4.4",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "受控循环A并同步记录VBUS和系统事件",
+          "evidence": "电压时序、命令、断连及重枚举事件",
+          "expected": "实测满足掉电条件后恢复5V有效区间，系统重新识别原外设，非仅控制器在线",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "按设备身份重定位COM/tty并重开双向通信",
+          "evidence": "前后标识映射、收发记录及差异表",
+          "expected": "所有组合均能重新连接，两个方向收到的字节分别与基准样本一致",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 实测满足掉电条件后恢复5V有效区间，系统重新识别原外设，非仅控制器在线\nC02 所有组合均能重新连接，两个方向收到的字节分别与基准样本一致",
+    "preconditions": "逐组合经A建立通信，记录设备身份，排除其他供电。\n执行条件：需有效直连基准、批准的掉电判据、循环时长及观察窗口；目标：现板外设数据路径待证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R01, R02, T01, T04, §4.4",
+    "steps": "S01 受控循环A并同步记录VBUS和系统事件\nS02 按设备身份重定位COM/tty并重开双向通信",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "兼容矩阵受控重启后重新连接"
+  }
+}

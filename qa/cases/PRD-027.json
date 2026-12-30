@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "32e10d9c-2efa-5bca-9b56-3a93062ecc31",
+  "fields": {
+    "code": "PRD-027",
+    "design": {
+      "cleanup": "接回两机，分别恢复原状态。",
+      "criteria": [
+        {
+          "evidence": "接线照片、前后清单及ID到实物对照",
+          "id": "C01",
+          "rule": "两ID互异且始终对应原机，状态与各自实测相符，不按列表序号选机",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "带目标ID调用记录、四轨波形和两机状态流",
+          "id": "C02",
+          "rule": "仅所选在线机按命令变化，另一机请求、总控及双路电压保持；离线目标不得误切在线机",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "list、status(device)、总开关、A/B开关和循环；交换插入顺序，覆盖已离线ID；本地及Agent调用同一接口。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R03",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T07",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.2",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "列举两机并查询，交换接入顺序后再列举和定位",
+          "evidence": "接线照片、前后清单及ID到实物对照",
+          "expected": "两ID互异且始终对应原机，状态与各自实测相符，不按列表序号选机",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "轮流选X/Y执行总关、总开、分口及循环命令，再对已拔出的ID请求控电",
+          "evidence": "带目标ID调用记录、四轨波形和两机状态流",
+          "expected": "仅所选在线机按命令变化，另一机请求、总控及双路电压保持；离线目标不得误切在线机",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 两ID互异且始终对应原机，状态与各自实测相符，不按列表序号选机\nC02 仅所选在线机按命令变化，另一机请求、总控及双路电压保持；离线目标不得误切在线机",
+    "preconditions": "同一PC接X/Y，两机设不同已知状态，四口同步测压并记录设备物理映射。\n执行条件：需两台可独立测量的转接器及CLI或等价API；目标：现板稳定唯一ID与多机控制待证，开发VID/PID不能单独区分同型机。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R03, R05, T07, §7.2",
+    "steps": "S01 列举两机并查询，交换接入顺序后再列举和定位\nS02 轮流选X/Y执行总关、总开、分口及循环命令，再对已拔出的ID请求控电",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "双机稳定ID选取与误控隔离"
+  }
+}

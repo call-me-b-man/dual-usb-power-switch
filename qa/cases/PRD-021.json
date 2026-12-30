@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "0c93e937-d998-5f30-b991-e0e3596faaa5",
+  "fields": {
+    "code": "PRD-021",
+    "design": {
+      "cleanup": "恢复原供电及启用组合。",
+      "criteria": [
+        {
+          "evidence": "拔除沿、PC电流、双口电压和状态流",
+          "id": "C01",
+          "rule": "PC取电不超预算，来源与实测相符，禁用口无意外上电；记录中断时长，按批准策略核对接管",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "两源电流、回执及恢复波形",
+          "id": "C02",
+          "rule": "PC能承担已选负载；外接恢复后优先承担负载，禁用口仍关且查询一致",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "含控制消耗及浪涌后PC仍有余量；测试预算内及已确认可承载边界。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T06",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "移除适配器，测PC取电并查询来源、两口状态",
+          "evidence": "拔除沿、PC电流、双口电压和状态流",
+          "expected": "PC取电不超预算，来源与实测相符，禁用口无意外上电；记录中断时长，按批准策略核对接管",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "必要时明确总开验证PC单供，再接回外接",
+          "evidence": "两源电流、回执及恢复波形",
+          "expected": "PC能承担已选负载；外接恢复后优先承担负载，禁用口仍关且查询一致",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 PC取电不超预算，来源与实测相符，禁用口无意外上电；记录中断时长，按批准策略核对接管\nC02 PC能承担已选负载；外接恢复后优先承担负载，禁用口仍关且查询一致",
+    "preconditions": "HOST在线，双输入由外接带载，A启用、B禁用，再交换。\n执行条件：需PC余量表及批准的切换恢复策略，未规定无缝切换时限；目标：现板无自动选源及检测。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R04, R05, T06, §7.1",
+    "steps": "S01 移除适配器，测PC取电并查询来源、两口状态\nS02 必要时明确总开验证PC单供，再接回外接",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "外接移除且PC余量充足时的接管"
+  }
+}

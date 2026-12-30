@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "3daebc5a-0085-50c9-ba0c-456dd358c7df",
+  "fields": {
+    "code": "PRD-006",
+    "design": {
+      "cleanup": "停止采集，恢复双路初态和线束。",
+      "criteria": [
+        {
+          "evidence": "逐轮双轨波形、命令时标及USB事件流",
+          "id": "C01",
+          "rule": "20/20次B及DUT轨均达到各自掉电条件再复电；A适配器重新枚举次数为0",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "带轮次和时间戳的原始串口日志、对齐表",
+          "id": "C02",
+          "rule": "20轮均有对应的新启动标志且A可持续采集；分别报告端口掉电和DUT恢复",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "20次完整B循环；记录批准duration、两轨阈值、保持时间及每轮启动标志。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T03",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§3",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§4.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "各轮仅循环B，全程捕获两轨和A枚举事件",
+          "evidence": "逐轮双轨波形、命令时标及USB事件流",
+          "expected": "20/20次B及DUT轨均达到各自掉电条件再复电；A适配器重新枚举次数为0",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "逐轮将复电沿与连续采集的新启动记录对齐",
+          "evidence": "带轮次和时间戳的原始串口日志、对齐表",
+          "expected": "20轮均有对应的新启动标志且A可持续采集；分别报告端口掉电和DUT恢复",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 20/20次B及DUT轨均达到各自掉电条件再复电；A适配器重新枚举次数为0\nC02 20轮均有对应的新启动标志且A可持续采集；分别报告端口掉电和DUT恢复",
+    "preconditions": "A接原USB串口适配器持续收日志，断开VCC和其他供电，B独供DUT；总开、双口开。\n执行条件：需同步测B及DUT电源轨、批准掉电条件和可辨新启动标志；目标：现板受控串口转换供电能否保持A在线待证。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R02, T03, §3, §4.1",
+    "steps": "S01 各轮仅循环B，全程捕获两轨和A枚举事件\nS02 逐轮将复电沿与连续采集的新启动记录对齐",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "双线只循环B连续20次并保留启动日志"
+  }
+}

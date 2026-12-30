@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "case_id": "533d2862-a094-5a6d-9559-a16c42251ab7",
+  "fields": {
+    "code": "HW-021",
+    "design": {
+      "cleanup": "双关断源，撤光传感器",
+      "criteria": [
+        {
+          "evidence": "五态电压、电流及光强表",
+          "id": "C01",
+          "rule": "LED1随CH1、LED2随CH2；有电支路电流及亮度在批准带，关侧低于暗态上限",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "同步光强、EN和H3波形",
+          "id": "C02",
+          "rule": "CH2降到关断窗后LED2达到暗态，恢复有效供电后复亮；LED1始终在亮态带",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；R8/R9各4.7kΩ；EN顺序00→10→11→01→00"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "LED1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "LED2",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R8",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "R9",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "H3",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "逐态测H3、各电阻压降和光强，按实测阻值换算电流",
+          "evidence": "五态电压、电流及光强表",
+          "expected": "LED1随CH1、LED2随CH2；有电支路电流及亮度在批准带，关侧低于暗态上限",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "B保持高时撤USB2再恢复，A保持开",
+          "evidence": "同步光强、EN和H3波形",
+          "expected": "CH2降到关断窗后LED2达到暗态，恢复有效供电后复亮；LED1始终在亮态带",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 LED1随CH1、LED2随CH2；有电支路电流及亮度在批准带，关侧低于暗态上限\nC02 CH2降到关断窗后LED2达到暗态，恢复有效供电后复亮；LED1始终在亮态带",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；限流双源，光传感器分别对准LED并采暗基线\n执行条件：需批准LED电流、光学明暗阈值及遮光夹具；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P1",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / LED1, LED2, R8, R9, H3",
+    "steps": "S01 逐态测H3、各电阻压降和光强，按实测阻值换算电流\nS02 B保持高时撤USB2再恢复，A保持开",
+    "suite": "首板电气 · CH32_52770",
+    "title": "两路指示灯与实际输出一致性"
+  }
+}

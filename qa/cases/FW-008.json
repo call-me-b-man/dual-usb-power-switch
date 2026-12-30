@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "case_id": "d549e4cf-ea5e-5884-a17f-c8cdcb21b8a4",
+  "fields": {
+    "code": "FW-008",
+    "design": {
+      "cleanup": "关 A、恢复 IN 轮询和主机驱动",
+      "criteria": [
+        {
+          "evidence": "OUT 接收及 IN 令牌轨迹、PB1 波形",
+          "id": "C01",
+          "rule": "第六帧未执行，PB1 不上升；未实际填满队列不得判通过",
+          "source": "CH32-USB-1.1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "有序报告列表、计数器和恢复波形",
+          "id": "C02",
+          "rule": "只返回前 5 帧且顺序正确；拒绝计数增量 1、仍全关；新设置一次成功",
+          "source": "CH32-USB-1.1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "先让一帧 IN 在途，再送 4 帧查询；第 6 帧为开启 A；恢复后再设置 A"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "USB §2",
+          "source": "CH32-USB-1.1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "停止消费 IN，确认在途包和四个排队请求均被接收，发送第六帧",
+          "evidence": "OUT 接收及 IN 令牌轨迹、PB1 波形",
+          "expected": "第六帧未执行，PB1 不上升；未实际填满队列不得判通过",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "恢复 IN，读空后查状态并发新的合法设置",
+          "evidence": "有序报告列表、计数器和恢复波形",
+          "expected": "只返回前 5 帧且顺序正确；拒绝计数增量 1、仍全关；新设置一次成功",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "CH32V203F6P6 ai_v1 / Windows 工具与 USB 主机",
+          "versions": "CH32_52770 V1.0 / CH32-USB-1.1，参考 391085c，记录实测镜像与工具 SHA256"
+        }
+      ]
+    },
+    "expected": "C01 第六帧未执行，PB1 不上升；未实际填满队列不得判通过\nC02 只返回前 5 帧且顺序正确；拒绝计数增量 1、仍全关；新设置一次成功",
+    "preconditions": "空载全关，记录初始拒绝计数，禁止后台读 HID\n执行条件：可暂停 EP83 IN 轮询的 USB 主机模拟器及双 EN 采样\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P1",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32-USB-1.1 / USB §2",
+    "steps": "S01 停止消费 IN，确认在途包和四个排队请求均被接收，发送第六帧\nS02 恢复 IN，读空后查状态并发新的合法设置",
+    "suite": "实机联调 · ai_v1",
+    "title": "HID 应答队列满与恢复"
+  }
+}

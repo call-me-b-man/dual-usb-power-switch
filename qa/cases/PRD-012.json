@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "case_id": "a01d9ea6-d0fe-5002-8213-4c4eb1c67c92",
+  "fields": {
+    "code": "PRD-012",
+    "design": {
+      "cleanup": "移除外接并恢复原状态。",
+      "criteria": [
+        {
+          "evidence": "输入与三轨同步波形、状态时间线",
+          "id": "C01",
+          "rule": "切换全过程共用输出域及双口均无有效上电脉冲，总控保持关且PC可查询",
+          "source": "PRD v0.2",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "命令回执、恢复波形及状态记录",
+          "id": "C02",
+          "rule": "各次被拒并可识别为总电源关闭；只有明确总开且预算通过才按原启用状态恢复",
+          "source": "PRD v0.2",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "无外接→有效5V→拔除→重插；各阶段分别请求开A、开B。"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "R03",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R04",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "R05",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T02",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "T06",
+          "source": "PRD v0.2"
+        },
+        {
+          "key": "§7.1",
+          "source": "PRD v0.2"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "保持总关，切换外接并连续查询",
+          "evidence": "输入与三轨同步波形、状态时间线",
+          "expected": "切换全过程共用输出域及双口均无有效上电脉冲，总控保持关且PC可查询",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "各阶段发分口开请求，最后明确总开",
+          "evidence": "命令回执、恢复波形及状态记录",
+          "expected": "各次被拒并可识别为总电源关闭；只有明确总开且预算通过才按原启用状态恢复",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "双路 USB 控电转接器（按用例选择 A+C / A+A）",
+          "versions": "PRD 2026-12-24 v0.2，记录被测样件与固件版本；不以首板简化需求"
+        }
+      ]
+    },
+    "expected": "C01 切换全过程共用输出域及双口均无有效上电脉冲，总控保持关且PC可查询\nC02 各次被拒并可识别为总电源关闭；只有明确总开且预算通过才按原启用状态恢复",
+    "preconditions": "HOST在线，两口均在两种预算内；先总关并确认两口实际掉电。\n执行条件：需同步捕获瞬态及有效VBUS界限；目标：现板未证实硬件总控和输入仲裁。\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / PRD v0.2 / R03, R04, R05, T02, T06, §7.1",
+    "steps": "S01 保持总关，切换外接并连续查询\nS02 各阶段发分口开请求，最后明确总开",
+    "suite": "产品验收 · PRD v0.2",
+    "title": "总关锁定期间热插拔适配器与分口抢开"
+  }
+}

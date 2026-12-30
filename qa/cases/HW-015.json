@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "case_id": "bb22b283-bda8-5c4f-bfab-1bbb89847fb1",
+  "fields": {
+    "code": "HW-015",
+    "design": {
+      "cleanup": "断源后撤探头",
+      "criteria": [
+        {
+          "evidence": "局部照片、料批和连接记录",
+          "id": "C01",
+          "rule": "连线与图一致，容值按BOM容差核对，无法辨值且无贴装追溯则阻塞",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "启动包络、频率计原始数据",
+          "id": "C02",
+          "rule": "按规定起点计时均在批准时限内稳定，频偏相对8MHz在批准ppm预算内，无停振",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；X1标称8MHz，1/3至PD0/PD1，2/4接地，C3/C4各18pF"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "X1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "C4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "断电核对晶体方向、地脚和两负载电容",
+          "evidence": "局部照片、料批和连接记录",
+          "expected": "连线与图一致，容值按BOM容差核对，无法辨值且无贴装追溯则阻塞",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "冷启和NRST释放分别采HSE_OUT，测起振及稳定频率",
+          "evidence": "启动包络、频率计原始数据",
+          "expected": "按规定起点计时均在批准时限内稳定，频偏相对8MHz在批准ppm预算内，无停振",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 连线与图一致，容值按BOM容差核对，无法辨值且无贴装追溯则阻塞\nC02 按规定起点计时均在批准时限内稳定，频偏相对8MHz在批准ppm预算内，无停振",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；USB1限流，空载，记录探头负载和时基精度\n执行条件：需低电容探头或批准无接触法、频率误差预算、起振时限及已知启用HSE条件；缺则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P1",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / X1, C3, C4, U1",
+    "steps": "S01 断电核对晶体方向、地脚和两负载电容\nS02 冷启和NRST释放分别采HSE_OUT，测起振及稳定频率",
+    "suite": "首板电气 · CH32_52770",
+    "title": "外部晶振起振与频率边界"
+  }
+}

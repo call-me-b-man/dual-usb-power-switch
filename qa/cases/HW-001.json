@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "case_id": "f79a1bb0-e4dc-5ca1-a5b5-a2b0708e8045",
+  "fields": {
+    "code": "HW-001",
+    "design": {
+      "cleanup": "撤探针，异常板隔离禁上电",
+      "criteria": [
+        {
+          "evidence": "板号照片及核料表",
+          "id": "C01",
+          "rule": "位号、封装、丝印解码、U1方向与批准清单逐项相符，无漏装或桥连",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S01"
+        },
+        {
+          "evidence": "极性标注微距图及通断记录",
+          "id": "C02",
+          "rule": "源接各自输入、漏接输出，两肖特基阴极共接U4输入，LED阳极接各自输出；逐点符合图纸",
+          "source": "CH32_52770 V1.0 P1",
+          "step_id": "S02"
+        }
+      ],
+      "parameters": [
+        {
+          "data_ref": "",
+          "id": "vectors",
+          "value": "TA-DESIGN 1.1.0；CH32-USB-1.1；CH32V203F6P6、AO3401、B0540WS、XC6206P332MR、AMS1117-3.3"
+        }
+      ],
+      "requirements": [
+        {
+          "key": "U1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U4",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "U5",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "Q3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "D3",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "LED1",
+          "source": "CH32_52770 V1.0 P1"
+        },
+        {
+          "key": "LED2",
+          "source": "CH32_52770 V1.0 P1"
+        }
+      ],
+      "schema_version": 1,
+      "steps": [
+        {
+          "action": "拍双面并按一脚标记逐项核料",
+          "evidence": "板号照片及核料表",
+          "expected": "位号、封装、丝印解码、U1方向与批准清单逐项相符，无漏装或桥连",
+          "id": "S01",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        },
+        {
+          "action": "追踪Q1/Q3源漏、D3/D1阴极和两灯极性",
+          "evidence": "极性标注微距图及通断记录",
+          "expected": "源接各自输入、漏接输出，两肖特基阴极共接U4输入，LED阳极接各自输出；逐点符合图纸",
+          "id": "S02",
+          "parameter_ids": [
+            "vectors"
+          ],
+          "reference": "",
+          "window": ""
+        }
+      ],
+      "targets": [
+        {
+          "model": "USB 转接 AI 接口版 CH32V203F6P6",
+          "versions": "原理图 V1.0，记录板号、BOM 版次、返修及测试固件版本"
+        }
+      ]
+    },
+    "expected": "C01 位号、封装、丝印解码、U1方向与批准清单逐项相符，无漏装或桥连\nC02 源接各自输入、漏接输出，两肖特基阴极共接U4输入，LED阳极接各自输出；逐点符合图纸",
+    "preconditions": "CH32_52770 V1.0 P1 / ai_v1；裸板断电，显微镜，登记板号及返修史\n执行条件：缺受控BOM、贴装图或替代料批准记录则阻塞\n缺少必要资源、限值或有效证据时阻塞；有效反例判失败。",
+    "priority": "P0",
+    "requirement": "TA-DESIGN 1.1.0 / AI01-QA 1.0 / CH32_52770 V1.0 P1 / U1, U4, U5, Q1, Q3, D1, D3, LED1, LED2",
+    "steps": "S01 拍双面并按一脚标记逐项核料\nS02 追踪Q1/Q3源漏、D3/D1阴极和两灯极性",
+    "suite": "首板电气 · CH32_52770",
+    "title": "实物版本、封装及极性核验"
+  }
+}
